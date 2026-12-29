@@ -84,7 +84,7 @@ dialog h1{font-size:28px;margin-bottom:14px}
 .warn{background:var(--btn);color:#fff;border-radius:8px;padding:10px 14px;font-weight:600}
 #ans{white-space:pre-wrap;overflow-wrap:anywhere;max-width:70ch}#ans:empty{display:none}
 #toast{position:fixed;inset:auto 0 84px;margin:auto;width:fit-content;max-width:calc(100vw - 24px);background:#062f33;color:#fff;border-radius:10px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;z-index:9;border:1px solid #ffffff44}
-#toast button{background:#ffffff22}
+#toast button{background:#ffffff22}#toast{flex-wrap:wrap}#rcBox{margin:0 0 18px}#rcBox h2{margin-bottom:6px}#rcGo[aria-pressed=true]{background:var(--btn);color:#fff}#rcL .acts{flex:none}.todo{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:var(--btn);color:#fff;font-size:13px;font-weight:600;vertical-align:middle}
 details{margin-top:12px}details summary{cursor:pointer;font-weight:600;padding-block:10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 body.lv header{display:none}#v-live{--k:#0b2d30}
@@ -149,9 +149,10 @@ body.lv #toast{bottom:auto;top:max(190px,calc(env(safe-area-inset-top,0px) + 180
 <div id="v-live" hidden><h1 class="sr">Fish</h1><div id="lvS"><svg id="lvG" role="img" aria-label="No sonar picture yet"></svg><canvas id="lvE" role="img" aria-label="Sonar picture" hidden></canvas>
 <div id="lvTop"><div><select id="lvP" aria-label="Where you are fishing"></select><span id="lvB"></span></div><div><strong id="lvD">--</strong><span id="lvT" hidden><b id="lvTv"></b><br>water</span></div></div>
 <p id="lvM" role="status" hidden></p>
-<div id="lvFt"><p id="lvN" role="status" hidden></p><p id="lvC" role="status"></p><div id="lvOff"><button type="button" class="go" id="lvGo">Connect iBobber</button><button type="button" id="lvAll" hidden>Show all devices</button><button type="button" id="lvDemo">Practice with sample sonar</button><button type="button" id="lvT3" hidden>Copy test details</button></div><div id="lvMp" hidden><button type="button" class="go" id="lvMa"></button><button type="button" id="lvMb"></button></div><div id="lvWd" hidden><button type="button" id="lvWet">It is in the water, show the sonar</button></div><label for="lvSp" id="lvSl" hidden><span id="lvSt"></span><input type="range" id="lvSp" min="1" max="10" step="1"></label><div id="lvOn" hidden><button type="button" class="go" id="lvSave" disabled>Save cast</button><button type="button" id="lvCatch">Log a catch</button></div><div id="lvV" role="group" aria-label="Sonar view"><button type="button" data-v="Fish">Fish</button><button type="button" data-v="Echo">Echo</button><button type="button" data-v="Flasher">Flasher</button><button type="button" data-v="Bottom">Bottom</button></div></div></div>
-<section class="in"><div class="acts" style="margin:0 0 14px"><button type="button" id="bwO">Start the bowl test</button></div><p class="note">Once the iBobber has a steady bottom for about 15 seconds, the cast is saved by itself to today's trip. Echo shows the raw sonar, with stronger echoes brighter. Flasher shows the latest ping round a dial. Bottom maps the bottom while you reel in. Fish marks are sonar echoes, so weeds or debris can look like fish.</p>
+<div id="lvFt"><p id="lvN" role="status" hidden></p><p id="lvC" role="status"></p><div id="lvOff"><button type="button" class="go" id="lvGo">Connect iBobber</button><button type="button" id="lvAll" hidden>Show all devices</button><button type="button" id="lvDemo">Practice with sample sonar</button><button type="button" id="lvT3" hidden>Copy test details</button></div><div id="lvMp" hidden><button type="button" class="go" id="lvMa"></button><button type="button" id="lvMb"></button></div><div id="lvWd" hidden><button type="button" id="lvWet">It is in the water, show the sonar</button></div><label for="lvSp" id="lvSl" hidden><span id="lvSt"></span><input type="range" id="lvSp" min="1" max="10" step="1"></label><div id="lvOn" hidden><button type="button" class="go" id="lvSave" disabled>Save cast</button><button type="button" id="lvCatch">Caught one</button></div><div id="lvV" role="group" aria-label="Sonar view"><button type="button" data-v="Fish">Fish</button><button type="button" data-v="Echo">Echo</button><button type="button" data-v="Flasher">Flasher</button><button type="button" data-v="Bottom">Bottom</button></div></div></div>
+<section class="in"><div class="acts" style="margin:0 0 14px"><button type="button" id="bwO">Start the bowl test</button></div><p class="note">Caught one saves a catch in one tap, with the time, place, light, moon and the iBobber's reading. Add the fish and its size later from Trips. Once the iBobber has a steady bottom for about 15 seconds, the cast is saved by itself to today's trip. Echo shows the raw sonar, with stronger echoes brighter. Flasher shows the latest ping round a dial. Bottom maps the bottom while you reel in. Fish marks are sonar echoes, so weeds or debris can look like fish.</p>
 <div id="lvSet" hidden><div class="f" id="lvLb" hidden><label for="lvL">iBobber light</label><select id="lvL"><option value="0">Off</option><option value="1">On</option><option value="2">Flashing</option></select></div><button type="button" id="lvX">Disconnect</button></div>
+<div id="rcBox"><h2>Record this trip</h2><p class="note">Keeps every raw sonar ping from an outing in this browser, so the depth and fish marks can be checked against real water afterwards. Start it before you cast, and send the file to Claude when you are home.</p><div class="acts" style="justify-content:flex-start"><button type="button" id="rcGo">Record this trip</button></div><p id="rcN" role="status"></p><ul class="rows" id="rcL"></ul></div>
 <details id="lvDt"><summary>All data from the iBobber</summary><p class="note">Everything it is sending right now. It sends the echo, and this page works out depth, fish and weeds from it.</p><dl class="facts" id="lvAllD"></dl><div class="acts"><button type="button" id="lvRd">Read everything else</button><button type="button" id="lvCp">Copy all data</button></div><p id="lvRe" role="status"></p><dl class="facts" id="lvRaw"></dl></details>
 <details><summary>If a number looks wrong</summary><p class="note">Copy the test details and paste them to Claude. They hold raw sonar numbers and errors.</p><button type="button" id="lvT2">Copy test details</button><textarea id="lvO" rows="4" readonly aria-label="Test details" hidden></textarea></details></section></div>
 
@@ -212,6 +213,7 @@ body.lv #toast{bottom:auto;top:max(190px,calc(env(safe-area-inset-top,0px) + 180
   <div class="acts"><button class="go" id="sGo">Save spot</button><button type="button" data-x>Cancel</button><button type="button" id="sDel" style="margin-left:auto">Delete</button></div></form></dialog>
 <dialog id="dP" aria-labelledby="dPh"><form id="fP"><h1 id="dPh">Settings</h1>
   <div class="f"><label for="pC">Nearest place, or one of your spots</label><select id="pC"></select></div>
+  <div class="acts" id="pGb" style="justify-content:flex-start;margin:0 0 12px" hidden><button type="button" id="pG">Use my location</button></div><p class="note" id="pGn" role="status" hidden></p>
   <div id="pX"><div class="pair"><div class="f"><label for="pA">Latitude</label><input id="pA" autocomplete="off"></div><div class="f"><label for="pO">Longitude</label><input id="pO" autocomplete="off"></div></div></div>
   <div class="f"><label for="pZ">Time zone</label><select id="pZ"></select></div>
   <fieldset><legend>Units</legend><div class="seg"><label><input type="radio" name="pU" id="pU0" value="us">in, lb, °F</label><label><input type="radio" name="pU" id="pU1" value="m">cm, kg, °C</label></div></fieldset>
@@ -227,7 +229,7 @@ body.lv #toast{bottom:auto;top:max(190px,calc(env(safe-area-inset-top,0px) + 180
   <div class="f"><label for="tM">Notes</label><textarea id="tM" rows="2" maxlength="1000"></textarea></div>
   <p class="err" id="tE" role="alert"></p>
   <div class="acts"><button class="go" id="tGo">Save</button><button type="button" id="tC">Add a catch</button><button type="button" id="tY">Copy summary</button><button type="button" data-x>Close</button></div></form></dialog>
-<div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+<div id="toast" role="status" hidden><span></span><button type="button" id="toastA" hidden></button><button type="button">Undo</button></div>
 <script></script>
 <script>/*
 Copyright (c) 2014, Vladimir Agafonkin
@@ -766,6 +768,53 @@ async function keep() {
 }
 async function castOff() { if (!cast) return; const c = cast; if (steady(c) || c.byHand) { if (await keep()) msg = `Cast saved at ${F.clock(now())}.` } if (cast === c) cast = null; track.clear(); show() }
 
+/* recording: every raw ping of an outing, so the depth and fish maths can be checked against real water */
+const REC_MAX = 12000, recs = () => ls.get('recs', []), recPut = L => ls.set('recs', L);
+let rec = null, recBuf = [], recDb = null, recErr = '';
+const idb = () => recDb ||= new Promise((ok, no) => { const r = indexedDB.open('fb-rec', 1); r.onupgradeneeded = () => r.result.createObjectStore('pings', { autoIncrement: true }).createIndex('r', 'r'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error) });
+const tx = async (mode, fn) => { const db = await idb(); return new Promise((ok, no) => { const t = db.transaction('pings', mode), out = fn(t.objectStore('pings')); t.oncomplete = () => ok(out?.result); t.onerror = t.onabort = () => no(t.error) }) };
+async function recFlush() {
+  if (!rec || !recBuf.length) return; const B = recBuf, r = rec; recBuf = [];
+  try { await tx('readwrite', s => { for (const p of B) s.add(p) }); r.saved += B.length; recPut([{ id: r.id, at: r.at, end: now(), place: r.place, n: r.saved, hw }, ...recs().filter(x => x.id !== r.id)]) }
+  catch (e) { recErr = 'This browser refused to keep the recording. ' + (e?.message || ''); note('record: ' + (e?.message || e)); rec = null }
+  recShow();
+}
+function record(amp, r) {
+  if (!rec) return; rec.place ||= place();
+  recBuf.push({ r: rec.id, t: now(), c: tempRaw, w: wet, f: force ? 1 : 0, d: r ? +r.m.toFixed(2) : null, a: Uint16Array.from(amp, v => v || 0).buffer });
+  if (++rec.n >= REC_MAX) { const x = rec; recFlush().then(() => { if (rec === x) rec = null; recErr = 'Recording stopped at its limit. Start another to keep going.'; recShow() }) }
+  else if (recBuf.length >= 20) recFlush(); else if (rec.n % 5 === 0) recShow();
+}
+const recLine = x => `${new Date(x.at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}${x.place ? ', ' + x.place : ''}. ${x.n.toLocaleString()} ${x.n === 1 ? 'ping' : 'pings'}, ${Math.max(1, Math.round((x.end - x.at) / 6e4))} min`;
+function recShow() {
+  $('rcGo').textContent = rec ? 'Stop recording' : 'Record this trip'; $('rcGo').setAttribute('aria-pressed', !!rec);
+  $('rcN').textContent = rec ? rec.n ? `Recording. ${rec.n.toLocaleString()} pings so far.` : 'Recording starts with the first sonar ping. Keep this page open and the screen on.' : recErr;
+  $('rcL').innerHTML = recs().filter(x => x.n && x.id !== rec?.id).map(x => `<li><div><b>${esc(recLine(x))}</b></div><div class="acts"><button type="button" data-rs="${esc(x.id)}">Save file</button><button type="button" data-rd="${esc(x.id)}">Delete</button></div></li>`).join('');
+}
+$('rcGo').onclick = async () => {
+  if (rec) { const x = rec; await recFlush(); if (rec === x) rec = null; recErr = x.saved ? 'Recording kept. Save its file below and send it to Claude.' : 'Nothing was recorded, because no sonar ping arrived.'; return recShow() }
+  if (!window.indexedDB) { recErr = "This browser can't keep recordings."; return recShow() }
+  recErr = ''; rec = { id: F.uid(), at: now(), n: 0, saved: 0, place: place() }; recShow();
+};
+const b64 = buf => { const u = new Uint8Array(buf); let s = ''; for (let i = 0; i < u.length; i += 4096) s += String.fromCharCode(...u.subarray(i, i + 4096)); return btoa(s) };
+$('rcL').onclick = async e => {
+  const b = e.target.closest('button'); if (!b) return; const id = b.dataset.rs || b.dataset.rd, x = recs().find(r => r.id === id); if (!x) return;
+  if (b.dataset.rd) { recPut(recs().filter(r => r.id !== id)); recShow(); return F.toast('Recording deleted.', async () => { recPut([x, ...recs()]); recShow() }) }
+  b.disabled = true;
+  try {
+    const P = await tx('readonly', s => s.index('r').getAll(id)), d = new Date(x.at), z = n => String(n).padStart(2, '0');
+    const name = `fishing-buddy-sonar-${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}.json`;
+    const file = new File([JSON.stringify({ app: 'fishing-buddy', kind: 'sonar-recording', version: 1, ...x, salt: salty(), units: 'd is the depth this app worked out, in meters. a is 423 little-endian 16-bit echo strengths in base64. c is the raw temperature, w the water sensor, f whether the owner said it was in the water.', pings: P.map(p => ({ t: p.t, c: p.c, w: p.w, f: p.f, d: p.d, a: b64(p.a) })) })], name, { type: 'application/json' });
+    // An iPhone has no downloads folder to count on, so the share sheet comes first there.
+    if (ios && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); recErr = 'File shared.'; return } catch (e) { if (e?.name === 'AbortError') return } }
+    const url = URL.createObjectURL(file), a = document.createElement('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 6e4); recErr = `Saved as ${name}. Check that it is in your downloads.`;
+  } catch (e) { recErr = 'Could not make the file. ' + (e?.message || '') } finally { b.disabled = false; recShow() }
+};
+// Pings of deleted recordings are cleared the next time the page opens, so an undo still has them.
+if (window.indexedDB) tx('readwrite', s => { const keep = new Set(recs().map(r => r.id)), c = s.openCursor(); c.onsuccess = () => { const k = c.result; if (k) { if (!keep.has(k.value.r)) k.delete(); k.continue() } } }).catch(() => {});
+recShow();
+addEventListener('pagehide', () => { recFlush() });
+
 /* sonar */
 // force: the owner says it is in the water, for when the water sensor does not notice.
 let force = false, wetSeen = '', wetReads = 0;
@@ -774,6 +823,7 @@ function ping(amp) {
   good++; raws.push(amp); if (raws.length > 3) raws.shift(); hist.push(amp); if (hist.length > 64) hist.shift();
   // Newer iBobbers say whether they are in the water. Echoes in air can look like a deep bottom, so wait until that is known.
   const r = !demo && hw >= 4 && (W() === 0 || unsure()) ? null : IB.read(amp, C() ?? 12, salty());
+  if (!demo) record(amp, r);
   if (r) { last = track.add(r, now()); if (!testing && !demo) castOn(r.m); if (map && !map.done) { map.pts.push({ t: now(), m: r.m }); if (map.pts.length >= 120) map.done = true } } else { last = null; if (cast && now() - cast.seen > 15e3) castOff() }
   show();
 }
@@ -972,7 +1022,11 @@ const setLight = async () => { try { await q(() => light.writeValue(new Uint8Arr
 $('lvWet').onclick = () => { force = true; note('owner says it is in the water'); show() };
 $('lvL').onchange = setLight; $('lvX').onclick = () => end(demo ? 'Practice stopped.' : 'Disconnected.');
 $('lvSave').onclick = async () => { if (demo) return F.toast('Practice casts are not saved.'); if (!place()) { $('lvP').focus(); return F.toast('Choose where you are first.') } if (!last) return; castOn(); cast.byHand = onScreen(cast); if (await keep()) F.toast('Cast saved.'); show() };
-$('lvCatch').onclick = async () => { if (cast && place()) await keep(); F.catchAt(place()) };
+// One tap, no form: with a fish on the line nobody wants to type.
+$('lvCatch').onclick = async () => {
+  if (demo) return F.toast('Practice catches are not saved.'); const b = $('lvCatch'); if (b.disabled) return; b.disabled = true;
+  try { let bob = null; if (cast && place()) { await keep(); const r = reading(cast); bob = { temp: r.temp, depth: r.depth, n: r.n, top: r.top, bot: r.bot, big: r.big } } await F.quickCatch(place(), bob) } finally { b.disabled = false }
+};
 $('lvP').addEventListener('change', () => { if (map) map.saved = false });
 $('lvT3').onclick = $('lvT2').onclick = async () => { const t = JSON.stringify({ log, good, bad, tempRaw, wet, force, wetSeen, wetReads, hw, batt, last, raws }); try { await navigator.clipboard.writeText(t); F.toast('Test details copied.') } catch { $('lvO').hidden = false; $('lvO').value = t; $('lvO').select() } };
 
@@ -1014,7 +1068,7 @@ function clean(k, o) {
   if (k === 'sonar') { const m = o.map; return m && Array.isArray(m.d) && m.d.length > 1 && m.d.length <= 200 && m.d.every(isNum) && isNum(m.secs) && isNum(m.speed) ? { ...r, map: { d: m.d, secs: m.secs, speed: m.speed } } : r }
   if (!r.species) return null; if (r.lat == null || r.lon == null || !validTz(r.tz)) Object.assign(r, { lat: S().lat, lon: S().lon, tz: S().tz });
   if (!['low', 'day', 'night'].includes(r.light)) r.light = 'day';
-  return { ...r, kept: o.kept === true, photo: null, bob: o.bob && typeof o.bob === 'object' ? Object.fromEntries(['temp', 'depth', 'n', 'top', 'bot', 'big'].map(f => [f, isNum(o.bob[f]) ? o.bob[f] : null])) : null };
+  return { ...r, ...(o.todo === true ? { todo: true } : {}), kept: o.kept === true, photo: null, bob: o.bob && typeof o.bob === 'object' ? Object.fromEntries(['temp', 'depth', 'n', 'top', 'bot', 'big'].map(f => [f, isNum(o.bob[f]) ? o.bob[f] : null])) : null };
 }
 $('bkO').onclick = () => $('bkF').click();
 $('bkF').onchange = async () => {
@@ -1344,7 +1398,7 @@ async function connect() {
 let setTouched = false;
 $('mvLocal').onclick = async e => { e.target.disabled = true; try { for (const k of ['spots', 'catches', 'sonar', 'trips']) for (const o of ls.get(k, [])) { await store[k].save(o); ls.set(k, ls.get(k, []).filter(x => x.id !== o.id)) } e.target.hidden = true; toast('Moved to your log.') } catch (x) { toast('Could not move everything. Try again.') } e.target.disabled = false };
 let undo = null, toastT;
-function toast(msg, fn) { const b = $('toast'); b.firstElementChild.textContent = msg; undo = fn; b.lastElementChild.hidden = !fn; b.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => b.hidden = true, 8e3) }
+function toast(msg, fn, more) { const b = $('toast'); b.firstElementChild.textContent = msg; undo = fn; b.lastElementChild.hidden = !fn; $('toastA').hidden = !more; if (more) { $('toastA').textContent = more[0]; $('toastA').onclick = () => { b.hidden = true; more[1]() } } b.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => b.hidden = true, 8e3) }
 $('toast').lastElementChild.onclick = async () => { $('toast').hidden = true; try { await undo?.() } catch { toast('Could not bring it back.', undo) } };
 
 /* ---------- Log and Spots ---------- */
@@ -1356,13 +1410,13 @@ function lists() {
   const wait = mode === 'wait', L = $('logBody');
   if (!cats.length) L.innerHTML = `<div class="empty">${fishArt}<p>${wait ? 'Loading your catches' : 'No catches yet. Log the next one and the moon, light and bite window are filled in for you.'}</p></div>`;
   else {
-    const by = {}; for (const c of cats) (by[c.species] ??= []).push(c);
-    const sp = Object.entries(by).sort((a, b) => b[1].length - a[1].length), mx = sp[0][1].length;
+    const by = {}; for (const c of cats) if (!c.todo) (by[c.species] ??= []).push(c);
+    const sp = Object.entries(by).sort((a, b) => b[1].length - a[1].length), mx = sp[0]?.[1].length;
     const pb = c => c.reduce((m, x) => (x.len || 0) > (m.len || 0) || (x.len || 0) === (m.len || 0) && (x.wt || 0) > (m.wt || 0) ? x : m), inW = cats.filter(c => c.win).length;
     // Share of a typical day covered by windows, measured on the days these fish were caught.
     const cover = cats.reduce((s, c) => { const d = dayOf(c.at, { lat: c.lat, lon: c.lon, tz: c.tz }); let n = 0; for (let t = d.a; t < d.b; t += 6e5) n += d.W.some(w => t >= w.a && t <= w.b); return s + n * 6e5 / (d.b - d.a) }, 0) / cats.length;
-    L.innerHTML = `<div class="two"><div><h2>${cats.length} ${cats.length === 1 ? 'catch' : 'catches'}</h2><ul class="rows">${cats.slice(0, more).map(c => `<li>${c.photo ? `<img class="ph" alt="" src="/_blob/${encodeURIComponent(c.photo)}">` : ''}<div><span class="tm">${esc(c.species)}</span><small>${esc([show(c.len, 'L'), show(c.wt, 'W'), c.bait, c.kept ? 'kept' : 'released'].filter(Boolean).join(', '))}</small><small>${esc([fmt(c.at, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }, c.tz) + ', ' + clock(c.at, c.tz), spots.find(s => s.id === c.spot)?.name || c.spotName].filter(Boolean).join('. '))}</small><small>${esc([{ low: 'Low light', day: 'Daylight', night: 'Dark' }[c.light], c.win ? c.win.toLowerCase() + ' window' : 'no window', phaseName(+c.phase || 0).toLowerCase()].join(', '))}</small>${c.bob ? `<small>iBobber: ${esc(bobSum(c.bob))}</small>` : ''}${c.notes ? `<small>${esc(c.notes)}</small>` : ''}</div><button type="button" data-c="${esc(c.id)}" aria-label="Edit ${esc(c.species)}">Edit</button></li>`).join('')}</ul>${cats.length > more ? '<button type="button" id="moreB">Show more</button>' : ''}</div>
-    <div><h2>Personal bests</h2><ul class="rows">${sp.map(([n, c]) => { const m = pb(c), v = [show(m.len, 'L'), show(m.wt, 'W')].filter(Boolean).join(', '); return `<li><div><b>${esc(n)}</b><small>${c.length} caught${v ? `. Best ${esc(v)}` : ''}</small><div class="bar"><i style="width:${c.length / mx * 100}%"></i></div></div></li>` }).join('')}</ul>
+    L.innerHTML = `<div class="two"><div><h2>${cats.length} ${cats.length === 1 ? 'catch' : 'catches'}</h2><ul class="rows">${cats.slice(0, more).map(c => `<li>${c.photo ? `<img class="ph" alt="" src="/_blob/${encodeURIComponent(c.photo)}">` : ''}<div><span class="tm">${esc(c.species)}${c.todo ? '<span class="todo">Details to add</span>' : ''}</span><small>${esc(c.todo ? '' : [show(c.len, 'L'), show(c.wt, 'W'), c.bait, c.kept ? 'kept' : 'released'].filter(Boolean).join(', '))}</small><small>${esc([fmt(c.at, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }, c.tz) + ', ' + clock(c.at, c.tz), spots.find(s => s.id === c.spot)?.name || c.spotName].filter(Boolean).join('. '))}</small><small>${esc([{ low: 'Low light', day: 'Daylight', night: 'Dark' }[c.light], c.win ? c.win.toLowerCase() + ' window' : 'no window', phaseName(+c.phase || 0).toLowerCase()].join(', '))}</small>${c.bob ? `<small>iBobber: ${esc(bobSum(c.bob))}</small>` : ''}${c.notes ? `<small>${esc(c.notes)}</small>` : ''}</div><button type="button" data-c="${esc(c.id)}" aria-label="${c.todo ? 'Add details to this catch' : 'Edit ' + esc(c.species)}">${c.todo ? 'Add details' : 'Edit'}</button></li>`).join('')}</ul>${cats.length > more ? '<button type="button" id="moreB">Show more</button>' : ''}</div>
+    <div><h2>Personal bests</h2>${sp.length ? '' : '<p class="note">Name a catch and it counts here.</p>'}<ul class="rows">${sp.map(([n, c]) => { const m = pb(c), v = [show(m.len, 'L'), show(m.wt, 'W')].filter(Boolean).join(', '); return `<li><div><b>${esc(n)}</b><small>${c.length} caught${v ? `. Best ${esc(v)}` : ''}</small><div class="bar"><i style="width:${c.length / mx * 100}%"></i></div></div></li>` }).join('')}</ul>
     <h2 style="margin-top:24px">Do bite windows work for you?</h2>${cats.length < 5 ? `<p class="note">Log ${5 - cats.length} more and this compares your catches with the bite windows.</p>` : `<p>${inW} of ${cats.length} catches came inside a window.</p><div>Your catches: ${Math.round(inW / cats.length * 100)}%<div class="bar"><i class="r" style="width:${inW / cats.length * 100}%"></i></div></div><div style="margin-top:10px">Windows cover: ${Math.round(cover * 100)}% of the day<div class="bar"><i style="width:${cover * 100}%"></i></div></div><p class="note" style="margin-top:10px">Read it with care. If you mostly fish during windows, you will mostly catch during them too.</p>`}
     <button type="button" id="csv" style="margin-top:8px">Copy log as CSV</button></div></div>`;
   }
@@ -1415,10 +1469,27 @@ function cond() {
   $('condH').textContent = `Today near ${S.name}`;
   $('condF').innerHTML = rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
   $('condW').textContent = x?.alert || ''; $('condW').hidden = !x?.alert;
-  $('condS').innerHTML = x?.src?.length ? 'Weather from ' + x.src.map(q => `<a href="${esc(q.url)}">${esc(q.title || q.url)}</a>`).join(', ') + '. Found by Claude, so check it before you rely on it.' : '';
-  $('condN').hidden = !near; $('wxB').hidden = !sample; $('wxB').disabled = wxBusy; $('wxB').textContent = wxBusy ? 'Getting the weather' : x ? 'Refresh weather' : "Get today's weather";
+  $('condS').innerHTML = x?.src?.length ? 'Weather from ' + x.src.map(q => `<a href="${esc(q.url)}">${esc(q.title || q.url)}</a>`).join(', ') + (x.net ? ', a forecast for the whole day.' : '. Found by Claude, so check it before you rely on it.') : '';
+  $('condN').hidden = !near; $('wxB').hidden = !sample && !canNet; $('wxB').disabled = wxBusy; $('wxB').textContent = wxBusy ? 'Getting the weather' : x ? 'Refresh weather' : "Get today's weather";
 }
 let wxBusy = false, wxTried = false;
+// Outside claude.ai the page can read a free forecast service by itself. Inside it, pages can't fetch, so Ask Claude looks the weather up.
+const canNet = !window.claude?.use, WXSKY = c => c === 0 ? 'Clear' : c < 3 ? 'Partly cloudy' : c === 3 ? 'Cloudy' : c < 50 ? 'Fog' : c < 58 ? 'Drizzle' : c < 68 ? 'Rain' : c < 78 ? 'Snow' : c < 83 ? 'Showers' : c < 87 ? 'Snow showers' : 'Thunderstorms';
+const compass = d => ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'][Math.round(d / 45) % 8];
+async function netWx() {
+  if (wxBusy) return; wxBusy = true; wxTried = true; $('condE').textContent = ''; cond();
+  const key = dayKey(), where = town();
+  try {
+    // The place is rounded to about half a mile before it is sent.
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${rnd(S.lat, 2)}&longitude=${rnd(S.lon, 2)}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=${encodeURIComponent(S.tz)}&forecast_days=1`);
+    if (!r.ok) throw 0; const d = (await r.json()).daily, n = (k, a, b) => { const v = d?.[k]?.[0]; return typeof v === 'number' && v >= a && v <= b ? v : null };
+    if (d?.time?.[0] !== key) throw 0;
+    const code = n('weather_code', 0, 99), gust = n('wind_gusts_10m_max', 0, 250), wind = n('wind_speed_10m_max', 0, 200), dir = n('wind_direction_10m_dominant', 0, 360);
+    const alert = code >= 95 ? 'Thunderstorms are forecast today. Leave piers and open shore when you hear thunder.' : gust >= 30 || wind >= 20 ? `Gusts up to ${S.units === 'us' ? Math.round(gust ?? wind) + ' mph' : Math.round((gust ?? wind) * 1.609) + ' km/h'} are forecast today. Open piers will be rough, so a sheltered lake is the safer choice.` : '';
+    ls.set('wx', { day: key, town: where, net: 1, sky: code == null ? '' : WXSKY(code), hi: n('temperature_2m_max', -60, 130), lo: n('temperature_2m_min', -60, 130), wind, gust, from: dir == null ? '' : compass(dir), rain: n('precipitation_probability_max', 0, 100), alert, lake: null, sound: null, src: [{ url: 'https://open-meteo.com/', title: 'Open-Meteo' }] });
+  } catch { $('condE').textContent = 'No forecast came back. Check your signal and try again.' }
+  wxBusy = false; lists();
+}
 async function getWx() {
   if (wxBusy || !sample) return; wxBusy = true; wxTried = true; $('condE').textContent = ''; cond();
   const key = dayKey(), where = town();
@@ -1434,9 +1505,9 @@ Use null for anything you did not find. Never estimate. Give a water temperature
   } catch (x) { $('condE').textContent = x?.code === 'rate_limited' ? 'Too many questions for now. Try again later.' : x?.code === 'not_granted' ? 'Allow this page to ask Claude, and the weather can be filled in.' : x?.code ? 'No weather came back. Try again.' : x?.message || 'No weather came back. Try again.'; if (x?.code === 'not_granted') ls.set('wxOn', 0) }
   wxBusy = false; lists();
 }
-$('wxB').onclick = getWx;
+$('wxB').onclick = () => canNet ? netWx() : getWx();
 // Once the owner has asked for weather, fill it in on the first visit to Spots each day.
-const autoWx = () => { if (route() === 'today' && sample && !wxTried && ls.get('wxOn', 0) && !wx()) getWx() };
+const autoWx = () => { if (route() !== 'today' || wxTried || wx()) return; if (canNet) { if (navigator.onLine !== false) netWx() } else if (sample && ls.get('wxOn', 0)) getWx() };
 
 // Fish buttons on a spot, and the card they open.
 const chips = w => `<div class="fish" role="group" aria-label="Fish at ${w.n}">${w.f.map(n => `<button type="button" data-fish="${n}" data-at="${NEAR.findIndex(x => x.n === w.n)}">${n}</button>`).join('')}</div>`;
@@ -1484,10 +1555,10 @@ for (const b of document.querySelectorAll('[data-x]')) b.onclick = () => b.close
 let offer = null;
 function openC(c, at) {
   offer = at ? { id: uid(), name: at.n, type: at.type, lat: at.lat, lon: at.lon, notes: '' } : null;
-  edC = c || null; newC = uid(); $('fC').reset(); $('cE').textContent = ''; $('dCh').textContent = c ? 'Edit catch' : 'Log a catch'; $('cDel').hidden = !c;
+  edC = c || null; newC = uid(); $('fC').reset(); $('cE').textContent = ''; $('dCh').textContent = c?.todo ? 'Add details' : c ? 'Edit catch' : 'Log a catch'; $('cDel').hidden = !c;
   $('cS').innerHTML = '<option value="">No spot</option>' + spots.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
   $('cDh').hidden = !!c; $('cPn').textContent = c?.photo ? 'Has a photo. Choose another to replace it.' : '';
-  if (c) { $('cSp').value = c.species; $('cL').value = c.len == null ? '' : rnd(c.len / U.L()[1]); $('cW').value = c.wt == null ? '' : rnd(c.wt / U.W()[1], 2); $('cB').value = c.bait || ''; $('cS').value = c.spot || ''; if ($('cS').selectedIndex < 0) $('cS').value = ''; $('cD').value = inp(c.at, c.tz); $(c.kept ? 'cK1' : 'cK0').checked = true; $('cN').value = c.notes || '' }
+  if (c) { $('cSp').value = c.todo ? '' : c.species; $('cL').value = c.len == null ? '' : rnd(c.len / U.L()[1]); $('cW').value = c.wt == null ? '' : rnd(c.wt / U.W()[1], 2); $('cB').value = c.bait || ''; $('cS').value = c.spot || ''; if ($('cS').selectedIndex < 0) $('cS').value = ''; $('cD').value = inp(c.at, c.tz); $(c.kept ? 'cK1' : 'cK0').checked = true; $('cN').value = c.notes || '' }
   else $('cS').value = ls.get('lastSpot', '') && spots.some(s => s.id === ls.get('lastSpot', '')) ? ls.get('lastSpot', '') : '';
   if (offer) { $('cS').add(new Option(offer.name, offer.id)); $('cS').value = offer.id }
   $('dC').showModal(); $('dC').scrollTop = 0;
@@ -1542,15 +1613,20 @@ $('placeBtn').onclick = () => {
   const own = spots.filter(s => Number.isFinite(s.lat) && Number.isFinite(s.lon));
   $('pC').innerHTML = '<option value="x">Enter coordinates</option>' + (own.length ? `<optgroup label="Your spots">${own.map(s => `<option value="s${esc(s.id)}">${esc(s.name)}</option>`).join('')}</optgroup>` : '') + `<optgroup label="Places">${PLACES.map((p, i) => [p[0], i]).sort((a, b) => a[0].localeCompare(b[0])).map(([n, i]) => `<option value="${i}">${n}</option>`).join('')}</optgroup>`;
   const i = PLACES.findIndex(p => p[1] === S.lat && p[2] === S.lon), o = own.find(s => s.lat === S.lat && s.lon === S.lon); $('pC').value = o ? 's' + o.id : i < 0 ? 'x' : i;
-  $('pA').value = S.lat; $('pO').value = S.lon; if (![...$('pZ').options].some(z => z.value === S.tz)) $('pZ').add(new Option(S.tz)); $('pZ').value = S.tz; $(S.units === 'us' ? 'pU0' : 'pU1').checked = true; $('pE').textContent = ''; $('pX').hidden = $('pC').value !== 'x';
+  $('pA').value = S.lat; $('pO').value = S.lon; if (![...$('pZ').options].some(z => z.value === S.tz)) $('pZ').add(new Option(S.tz)); $('pZ').value = S.tz; $(S.units === 'us' ? 'pU0' : 'pU1').checked = true; $('pE').textContent = ''; $('pGn').hidden = true; $('pX').hidden = $('pC').value !== 'x';
   const us = S.units === 'us'; $('pB').checked = !!S.bright; $('pVu').textContent = us ? 'feet' : 'm'; $('pV').innerHTML = Array.from({ length: 10 }, (_, i) => `<option value="${i + 1}">${us ? i + 1 : rnd((i + 1) * .3048)}</option>`).join(''); $('pV').value = S.speed || 2;
   $('pFav').innerHTML = FISH.map((f, i) => `<label class="chk" for="pf${i}"><input type="checkbox" id="pf${i}" value="${f.n}"${S.fav?.includes(f.n) ? ' checked' : ''}>${f.n}</label>`).join(''); $('dP').showModal();
 };
+// The phone's own position, for the copy at its own web address. It stays in this browser, apart from the rounded place sent for the forecast.
+$('pGb').hidden = !canNet || !navigator.geolocation;
+$('pG').onclick = () => { const say = t => { $('pGn').textContent = t; $('pGn').hidden = !t }; say('Finding you'); $('pG').disabled = true;
+  navigator.geolocation.getCurrentPosition(g => { $('pG').disabled = false; const la = rnd(g.coords.latitude, 4), lo = rnd(g.coords.longitude, 4); $('pC').value = 'x'; $('pX').hidden = false; $('pA').value = la; $('pO').value = lo; $('pZ').value = nearest(la, lo)[3]; say(`Found you near ${nearest(la, lo)[0]}. Save to use it.`) },
+    e => { $('pG').disabled = false; say(e.code === 1 ? 'Location is turned off for this browser. Allow it in the phone settings, or pick a place above.' : 'Could not find your location. Try again outdoors, or pick a place above.') }, { timeout: 15000, maximumAge: 6e5 }) };
 const picked = () => { const v = $('pC').value; if (v === 'x') return null; if (v[0] === 's') { const s = spots.find(s => s.id === v.slice(1)); return [s.name, s.lat, s.lon, nearest(s.lat, s.lon)[3]] } return PLACES[v] };
 $('pC').onchange = () => { const p = picked(); $('pX').hidden = !!p; if (p) { $('pA').value = p[1]; $('pO').value = p[2]; $('pZ').value = p[3] } };
 $('pA').onchange = $('pO').onchange = () => { const a = num($('pA').value), o = num($('pO').value); if (Math.abs(a) <= 90 && Math.abs(o) <= 180 && a != null && o != null) $('pZ').value = nearest(a, o)[3] };
-$('fP').onsubmit = e => { e.preventDefault(); const c = coords('pA', 'pO', 'pE', true); if (!c) return; const p = picked(); saveSet({ name: p ? p[0] : `${rnd(c[0], 2)}, ${rnd(c[1], 2)}`, lat: c[0], lon: c[1], tz: $('pZ').value, units: $('pU0').checked ? 'us' : 'm', guessed: 0, bright: $('pB').checked, speed: +$('pV').value || 2, fav: [...$('pFav').querySelectorAll(':checked')].map(x => x.value) }); $('dP').close() };
-function saveSet(v) { const u = S.units; S = v; setTouched = true; ls.set('set', S); setDoc?.set({ ...S }).catch(() => toast('Location saved in this browser only.')); if (u !== S.units) { const t = num($('aT').value); if (t != null && t === t) $('aT').value = rnd(S.units === 'us' ? t * 1.8 + 32 : (t - 32) / 1.8) } units(); offset = 0; live = true; scrubT = Date.now(); today(); lists(); plan(); askNote() }
+$('fP').onsubmit = e => { e.preventDefault(); const c = coords('pA', 'pO', 'pE', true); if (!c) return; const p = picked(); const nr = nearest(c[0], c[1]); saveSet({ name: p ? p[0] : miles({ lat: c[0], lon: c[1] }, { lat: nr[1], lon: nr[2] }) < 12 ? nr[0] : `${rnd(c[0], 2)}, ${rnd(c[1], 2)}`, lat: c[0], lon: c[1], tz: $('pZ').value, units: $('pU0').checked ? 'us' : 'm', guessed: 0, bright: $('pB').checked, speed: +$('pV').value || 2, fav: [...$('pFav').querySelectorAll(':checked')].map(x => x.value) }); $('dP').close() };
+function saveSet(v) { const u = S.units; S = v; setTouched = true; ls.set('set', S); setDoc?.set({ ...S }).catch(() => toast('Location saved in this browser only.')); if (u !== S.units) { const t = num($('aT').value); if (t != null && t === t) $('aT').value = rnd(S.units === 'us' ? t * 1.8 + 32 : (t - 32) / 1.8) } units(); offset = 0; live = true; scrubT = Date.now(); today(); lists(); plan(); askNote(); wxTried = false; autoWx() }
 function units() { document.documentElement.classList.toggle('bright', !!S.bright); favs();  for (const x of document.querySelectorAll('.uL')) x.textContent = U.L()[0]; for (const x of document.querySelectorAll('.uW')) x.textContent = U.W()[0]; for (const x of document.querySelectorAll('.uT')) x.textContent = S.units === 'us' ? '°F' : '°C'; for (const x of document.querySelectorAll('.uD')) x.textContent = S.units === 'us' ? 'feet' : 'm' }
 
 /* ---------- Advice ---------- */
@@ -1920,10 +1996,23 @@ window.claude?.hot?.snapshot?.(() => { const d = Object.keys(FORMS).find(k => $(
 for (const add of [window.FBLive, window.FBBackup]) add?.({ $, esc, ls, NEAR, S: () => S, spots: () => spots, bobs: () => bobs, isSalt, feet, deF, clock, toast, uid, route, ready: () => !!store,
   // A reading that saves itself must not replace a temperature the owner typed.
   save: async o => { await store.sonar.save(o); autoEst(!!est); if (est) { fillT(); plan() } }, drop: id => store.sonar.del(id), openB,
-  catchAt, speed: () => S.speed || 2, setSpeed: v => saveSet({ ...S, speed: v }),
+  catchAt, quickCatch, speed: () => S.speed || 2, setSpeed: v => saveSet({ ...S, speed: v }),
   validTz: z => { try { return !!parts(0, z).year } catch { return false } }, reload: () => { useLocal(); plan() } });
+// One tap on Fish saves a catch with its time, place and conditions. The fish, size and bait are added later.
+const UNNAMED = 'Fish to name';
+async function quickCatch(n, bob) {
+  if (!store) return toast('Still connecting to your log. Try again in a moment.');
+  const near = NEAR.find(w => w.n === n); let s = spots.find(s => s.name === n), made = false;
+  try {
+    if (!s && near) { s = { id: uid(), name: near.n, type: near.type, lat: near.lat, lon: near.lon, notes: '' }; await store.spots.save(s); made = true }
+    const place = s && Number.isFinite(s.lat) && Number.isFinite(s.lon) ? { lat: s.lat, lon: s.lon, tz: nearest(s.lat, s.lon)[3] } : { lat: S.lat, lon: S.lon, tz: S.tz }, at = Date.now();
+    const c = { id: uid(), species: UNNAMED, todo: true, len: null, wt: null, bait: '', spot: s?.id || '', spotName: s?.name || '', at, ...place, kept: false, notes: '', photo: null, light: lightAt(at, place), win: windowAt(at, place)?.why || '', phase: SunCalc.getMoonIllumination(new Date(at)).phase, bob: bob || bobFor(s, at) };
+    await store.catches.save(c); ls.set('lastSpot', s?.id || '');
+    toast(`Catch saved at ${clock(at, place.tz)}.`, async () => { await store.catches.del(c.id); if (made && !cats.some(x => x.spot === s.id)) await store.spots.del(s.id) }, ['Add details', () => openC(cats.find(x => x.id === c.id) || c)]);
+  } catch (x) { toast('Not saved. ' + (x?.message || 'Try again.')) }
+}
 function catchAt(n) { const s = spots.find(s => s.name === n); openC(null, s ? null : NEAR.find(w => w.n === n)); if (s) $('cS').value = s.id }
-function start(d) { units(); go(); lists(); plan(); connect(); if (d?.q) $('askT').value = d.q; if (d?.d && FORMS[d.d]) { d.d === 'dC' ? openC(d.ed) : d.d === 'dB' ? openB(d.ed) : d.d === 'dT' ? openT(d.ed) : openS(d.ed); if (d.d === 'dT' && !$('dT').open) return; if (d.d === 'dC') { newC = d.id; $(d.kept ? 'cK1' : 'cK0').checked = true; if (d.v[4] && $('cS').value !== d.v[4]) $('cS').add(new Option('Your chosen spot', d.v[4])) } else if (d.d === 'dB') { newB = d.id; if (d.v[0] && ![...$('bS').options].some(o => o.value === d.v[0])) $('bS').add(new Option(d.v[0])) } else if (d.d !== 'dT') newS = d.id; FORMS[d.d].forEach((i, n) => $(i).value = d.v[n]) } }
+function start(d) { units(); go(); lists(); plan(); connect(); autoWx(); if (d?.q) $('askT').value = d.q; if (d?.d && FORMS[d.d]) { d.d === 'dC' ? openC(d.ed) : d.d === 'dB' ? openB(d.ed) : d.d === 'dT' ? openT(d.ed) : openS(d.ed); if (d.d === 'dT' && !$('dT').open) return; if (d.d === 'dC') { newC = d.id; $(d.kept ? 'cK1' : 'cK0').checked = true; if (d.v[4] && $('cS').value !== d.v[4]) $('cS').add(new Option('Your chosen spot', d.v[4])) } else if (d.d === 'dB') { newB = d.id; if (d.v[0] && ![...$('bS').options].some(o => o.value === d.v[0])) $('bS').add(new Option(d.v[0])) } else if (d.d !== 'dT') newS = d.id; FORMS[d.d].forEach((i, n) => $(i).value = d.v[n]) } }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
 }
 </script>
