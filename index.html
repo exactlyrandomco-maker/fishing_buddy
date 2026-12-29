@@ -104,7 +104,7 @@ body.lv #toast{bottom:auto;top:max(190px,calc(env(safe-area-inset-top,0px) + 180
 .trip{display:block;width:100%;padding:0;text-align:left;overflow:hidden;border-radius:14px;margin-bottom:14px}.trips{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 16px}.strip{display:block;width:100%;height:110px;background:#0d5259;border-radius:8px}.trip .strip{border-radius:0}.trip div{padding:10px 14px 12px}.trip b{font-size:19px}.trip small{display:block;color:var(--soft);font-size:15px;font-weight:400}
 #lvE{position:absolute;inset:0;width:100%;height:100%}#lvV{background:#062f33e6;border-radius:11px;padding:4px;gap:4px;margin-top:8px;flex-wrap:nowrap}#lvFt #lvV button{min-height:44px;font-size:16px;background:none;color:#fff;padding:4px}#lvFt #lvV [aria-pressed=true]{background:#fff;color:#0b2d30}
 #lvFt label{display:block;color:#fff;background:#062f33e6;border-radius:8px;padding:8px 12px;margin:0 0 8px;font-size:16px}#lvFt input{width:100%;height:44px;accent-color:#ff8064}#lvS.dk #lvTop{color:#fff}#lvS.dk #lvP{background:#ffffff26;color:#fff}
-#goA{margin-top:14px}#lvMp{margin-bottom:8px}.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600}.chk input{width:22px;height:22px;accent-color:var(--btn);flex:none;min-height:0}#pFav{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}#pFav label{font-weight:400}
+#goA{margin-top:14px}#lvMp,#lvWd{margin-bottom:8px}#lvFt #lvWet{background:#fff;color:#0b2d30}.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600}.chk input{width:22px;height:22px;accent-color:var(--btn);flex:none;min-height:0}#pFav{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}#pFav label{font-weight:400}
 </style></head><body>
 <header><div class="in"><b>Fishing Buddy</b><button id="placeBtn" type="button">Set location</button></div></header>
 <main>
@@ -141,7 +141,7 @@ body.lv #toast{bottom:auto;top:max(190px,calc(env(safe-area-inset-top,0px) + 180
 <div id="v-live" hidden><h1 class="sr">Fish</h1><div id="lvS"><svg id="lvG" role="img" aria-label="No sonar picture yet"></svg><canvas id="lvE" role="img" aria-label="Sonar picture" hidden></canvas>
 <div id="lvTop"><div><select id="lvP" aria-label="Where you are fishing"></select><span id="lvB"></span></div><div><strong id="lvD">--</strong><span id="lvT" hidden><b id="lvTv"></b><br>water</span></div></div>
 <p id="lvM" role="status" hidden></p>
-<div id="lvFt"><p id="lvN" role="status" hidden></p><p id="lvC" role="status"></p><div id="lvOff"><button type="button" class="go" id="lvGo">Connect iBobber</button><button type="button" id="lvAll" hidden>Show all devices</button><button type="button" id="lvDemo">Practice with sample sonar</button><button type="button" id="lvT3" hidden>Copy test details</button></div><div id="lvMp" hidden><button type="button" class="go" id="lvMa"></button><button type="button" id="lvMb"></button></div><label for="lvSp" id="lvSl" hidden><span id="lvSt"></span><input type="range" id="lvSp" min="1" max="10" step="1"></label><div id="lvOn" hidden><button type="button" class="go" id="lvSave" disabled>Save cast</button><button type="button" id="lvCatch">Log a catch</button></div><div id="lvV" role="group" aria-label="Sonar view"><button type="button" data-v="Fish">Fish</button><button type="button" data-v="Echo">Echo</button><button type="button" data-v="Flasher">Flasher</button><button type="button" data-v="Bottom">Bottom</button></div></div></div>
+<div id="lvFt"><p id="lvN" role="status" hidden></p><p id="lvC" role="status"></p><div id="lvOff"><button type="button" class="go" id="lvGo">Connect iBobber</button><button type="button" id="lvAll" hidden>Show all devices</button><button type="button" id="lvDemo">Practice with sample sonar</button><button type="button" id="lvT3" hidden>Copy test details</button></div><div id="lvMp" hidden><button type="button" class="go" id="lvMa"></button><button type="button" id="lvMb"></button></div><div id="lvWd" hidden><button type="button" id="lvWet">It is in the water, show the sonar</button></div><label for="lvSp" id="lvSl" hidden><span id="lvSt"></span><input type="range" id="lvSp" min="1" max="10" step="1"></label><div id="lvOn" hidden><button type="button" class="go" id="lvSave" disabled>Save cast</button><button type="button" id="lvCatch">Log a catch</button></div><div id="lvV" role="group" aria-label="Sonar view"><button type="button" data-v="Fish">Fish</button><button type="button" data-v="Echo">Echo</button><button type="button" data-v="Flasher">Flasher</button><button type="button" data-v="Bottom">Bottom</button></div></div></div>
 <section class="in"><div class="acts" style="margin:0 0 14px"><button type="button" id="bwO">Start the bowl test</button></div><p class="note">Once the iBobber has a steady bottom for about 15 seconds, the cast is saved by itself to today's trip. Echo shows the raw sonar, with stronger echoes brighter. Flasher shows the latest ping round a dial. Bottom maps the bottom while you reel in. Fish marks are sonar echoes, so weeds or debris can look like fish.</p>
 <div id="lvSet" hidden><div class="f" id="lvLb" hidden><label for="lvL">iBobber light</label><select id="lvL"><option value="0">Off</option><option value="1">On</option><option value="2">Flashing</option></select></div><button type="button" id="lvX">Disconnect</button></div>
 <details id="lvDt"><summary>All data from the iBobber</summary><p class="note">Everything it is sending right now. It sends the echo, and this page works out depth, fish and weeds from it.</p><dl class="facts" id="lvAllD"></dl><div class="acts"><button type="button" id="lvRd">Read everything else</button><button type="button" id="lvCp">Copy all data</button></div><p id="lvRe" role="status"></p><dl class="facts" id="lvRaw"></dl></details>
@@ -706,7 +706,7 @@ $('bwL').addEventListener('submit', e => {
 });
 $('bwC').onclick = async () => {
   const s = state(), lines = STEPS.map(x => { const r = x.r(s); return `${x.n}: ${r ? `${r[0] == null ? 'not checked' : r[0] ? 'passed' : 'problem'}. ${r[1]}` : 'not finished'}` });
-  const text = `iBobber bowl test, ${new Date().toLocaleString()}\n${lines.join('\n')}\nDetails: ${JSON.stringify({ hw: s.hw, batt: s.batt, wet: s.wet, good: s.good, bad: s.bad, tempRaw: s.tempRaw, firstC: t.first, temp: t.temp?.[2], drops: t.drops, log: s.log.slice(-20), raws: s.raws.slice(-1) })}`;
+  const text = `iBobber bowl test, ${new Date().toLocaleString()}\n${lines.join('\n')}\nDetails: ${JSON.stringify({ hw: s.hw, batt: s.batt, wet: s.wet, sensorRaw: s.wetSeen, sensorReads: s.wetReads, good: s.good, bad: s.bad, tempRaw: s.tempRaw, firstC: t.first, temp: t.temp?.[2], drops: t.drops, log: s.log.slice(-20), raws: s.raws.slice(-1) })}`;
   try { await navigator.clipboard.writeText(text); $('bwE').textContent = 'Results copied. Paste them to Claude.' } catch { $('bwT').hidden = false; $('bwT').value = text; $('bwT').select(); $('bwE').textContent = 'Copy the text in the box below.' }
 };
 $('bwO').onclick = async () => { t = fresh(); drawn = ''; delete failed.dry; delete failed.wet; $('bwE').textContent = ''; $('bwT').hidden = true; await setTesting(true); $('dW').showModal(); draw(); tick = setInterval(draw, 500) };
@@ -759,11 +759,13 @@ async function keep() {
 async function castOff() { if (!cast) return; const c = cast; if (steady(c) || c.byHand) { if (await keep()) msg = `Cast saved at ${F.clock(now())}.` } if (cast === c) cast = null; track.clear(); show() }
 
 /* sonar */
-const unsure = () => sensor && wet == null;
+// force: the owner says it is in the water, for when the water sensor does not notice.
+let force = false, wetSeen = '', wetReads = 0;
+const W = () => force ? 1 : wet, unsure = () => !force && sensor && wet == null;
 function ping(amp) {
   good++; raws.push(amp); if (raws.length > 3) raws.shift(); hist.push(amp); if (hist.length > 64) hist.shift();
   // Newer iBobbers say whether they are in the water. Echoes in air can look like a deep bottom, so wait until that is known.
-  const r = !demo && hw >= 4 && (wet === 0 || unsure()) ? null : IB.read(amp, C() ?? 12, salty());
+  const r = !demo && hw >= 4 && (W() === 0 || unsure()) ? null : IB.read(amp, C() ?? 12, salty());
   if (r) { last = track.add(r, now()); if (!testing && !demo) castOn(r.m); if (map && !map.done) { map.pts.push({ t: now(), m: r.m }); if (map.pts.length >= 120) map.done = true } } else { last = null; if (cast && now() - cast.seen > 15e3) castOff() }
   show();
 }
@@ -774,7 +776,7 @@ const pct = v => { const P = [[30, 0], [40, 60], [60, 88.89], [90, 100]]; if (v 
 const fishy = (x, y, s, big) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-46 0C-24-24 14-24 34-3L56-19C52-6 52 6 56 19L34 3C14 24-24 24-46 0Z" fill="${big ? '#8fe08a' : '#ffb35c'}"/><path d="M-46 0C-24 24 14 24 34 3C10 12-20 12-46 0Z" opacity=".18"/><circle cx="-30" cy="-4" r="3.4" fill="#062f33"/></g>`;
 function show() {
   if (F.route() !== 'live') return; places(); allData();
-  const on = linked(), f = last ? track.fish(now()) : [], us = F.S().units === 'us', u = m => us ? m * FT : m, unit = us ? 'feet' : 'm', dry = on && !demo && wet === 0;
+  const on = linked(), f = last ? track.fish(now()) : [], us = F.S().units === 'us', u = m => us ? m * FT : m, unit = us ? 'feet' : 'm', dry = on && !demo && W() === 0;
   const w = box.clientWidth, h = box.clientHeight, cx = w / 2, top = 262, floor = h - Math.max(122, $('lvFt').offsetHeight + 14), dep = last ? Math.max(u(last.m), us ? 3 : 1) : us ? 16 : 5, px = (floor - top) / dep, Y = v => top + v * px;
   const step = [1, 2, 5, 10, 20, 50].find(s => s * px >= 60) || 50, small = step / (step === 1 ? 2 : step === 2 ? 2 : 5), bait = f.length ? Math.max(us ? 1 : .3, us ? Math.round(u(f[0].m) - 1) : Math.round((u(f[0].m) - .3) * 10) / 10) : null;
   let s = `<defs><linearGradient id="lw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c8a8c"/><stop offset="1" stop-color="#07363b"/></linearGradient><linearGradient id="ls" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d9b0"/><stop offset="1" stop-color="#f3a987"/></linearGradient></defs><rect width="${w}" height="${top + 10}" fill="url(#ls)"/>
@@ -795,7 +797,7 @@ function show() {
   svg.setAttribute('aria-label', last ? `Bottom at ${rd(u(last.m), 1)} ${unit}. ${f.length ? `Fish at ${f.map(x => rd(u(x.m), 1)).join(', ')} ${unit}. Hang your bait at ${rd(bait, 1)}.` : 'No fish seen in the last 30 seconds.'}` : 'No sonar picture yet');
   $('lvD').innerHTML = last ? `${u(last.m).toFixed(1)}<small> ${unit}</small>` : '--'; $('lvT').hidden = tF() == null; $('lvTv').textContent = tF() == null ? '' : F.deF(tF()); $('lvB').textContent = demo ? 'Practice' : on && batt != null ? `iBobber ${batt}%` : '';
   const m = !on ? '' : last ? f.length ? '' : 'No fish in the last 30 seconds' : dry ? 'Connected. Cast it out to see the bottom and fish.' : good && hw >= 4 && unsure() ? 'Connected. Checking whether it is in the water.' : good ? 'No bottom found. It needs at least 4 feet of water.' : 'Connected. Waiting for the first sonar ping.';
-  $('lvM').textContent = m; $('lvM').hidden = !m; $('lvM').style.top = (last ? floor - 64 : top + 70) + 'px'; $('lvOff').hidden = on || busy; $('lvOn').hidden = !on; $('lvSave').disabled = !last; $('lvM').hidden ||= view !== 'Fish' && !!last;
+  $('lvM').textContent = m; $('lvM').hidden = !m; $('lvM').style.top = (last ? floor - 64 : top + 70) + 'px'; $('lvWd').hidden = !dry; $('lvOff').hidden = on || busy; $('lvOn').hidden = !on; $('lvSave').disabled = !last; $('lvM').hidden ||= view !== 'Fish' && !!last;
   $('lvN').textContent = msg || (demo ? 'Practice with made-up sonar. Nothing is saved. Stop practice is under the picture.' : cast?.saved ? place() ? cast.byHand ? 'Cast saved as shown.' : 'This cast is saved and keeps updating.' : '' : last && !place() ? 'Choose where you are at the top, so casts can be saved.' : ''); $('lvN').hidden = !$('lvN').textContent; $('lvSet').hidden = !on; $('lvLb').hidden = !light || !!demo; $('lvX').textContent = demo ? 'Stop practice' : 'Disconnect';
 }
 // The full list of what the iBobber sends, and what is worked out from it. Redrawn only while it is open.
@@ -916,9 +918,9 @@ async function open() {
   $('lvLb').hidden = !light; if (light && $('lvL').value !== '0') await setLight();
   await q(() => sonar.writeValue(new Uint8Array([1]))); note(`connected, hardware ${hw}`);
   const poll = async n => {
-    if (wc) { const v = await soft('water sensor', () => wc.readValue()); if (v?.byteLength) wet = v.getUint8(0); else if (n > 0 && wet == null) sensor = false } // no answer twice, so carry on without it
+    if (wc) { const v = await soft('water sensor', () => wc.readValue()); if (v?.byteLength) { wetReads++; wet = v.getUint8(0); const hex = Array.from({ length: v.byteLength }, (_, i) => v.getUint8(i).toString(16).padStart(2, '0')).join(' '); if (hex !== wetSeen) note(`water sensor says ${wetSeen = hex}`) } else if (n > 0 && wet == null) sensor = false } // no answer twice, so carry on without it
     if (bc && (n % 10 === 0 || batt == null)) { const v = await soft('battery', () => bc.readValue()); if (v?.byteLength) batt = pct(v.getUint8(0)) }
-    if (wet === 0 && hw >= 4) { last = null; if (cast) castOff() } show(); if (g.connected) timer = setTimeout(poll, 3000, n + 1);
+    if (W() === 0 && hw >= 4) { last = null; if (cast) castOff() } show(); if (g.connected) timer = setTimeout(poll, 3000, n + 1);
   };
   // Asking for more right after the sonar starts can make the iBobber drop the link, so the first check waits.
   clearTimeout(timer); timer = setTimeout(poll, 6000, 0); navigator.wakeLock?.request('screen').catch(() => {}); say(''); show();
@@ -947,7 +949,7 @@ const find = async all => {
     const d = await navigator.bluetooth.requestDevice({ ...(all ? { acceptAllDevices: true } : { filters: [{ namePrefix: 'iBobber' }, { namePrefix: 'ReelSonar' }, { services: [IB.ID.main] }] }), optionalServices: [IB.ID.main, IB.ID.batt, INFO, MOTION] });
     note(`picked ${/bobber|reelsonar/i.test(d.name || '') ? d.name : d.name ? 'another device' : 'a device with no name'}`);
     step = 'connecting'; if (d !== dev) { dev = d; d.addEventListener('gattserverdisconnected', lost) }
-    say('Connecting'); track.clear(); tempRaw = wet = hw = batt = last = cast = map = null; hist = []; good = 0; msg = '';
+    say('Connecting'); track.clear(); force = false; wetSeen = ''; wetReads = 0; tempRaw = wet = hw = batt = last = cast = map = null; hist = []; good = 0; msg = '';
     // The first try often drops, so try three times before giving up.
     for (let i = 1; ; i++) try { await link(); break } catch (e) { note(`try ${i}: ${why(e)}`); if (i === 3) throw e; if (dev.gatt.connected) dev.gatt.disconnect(); say(`Connecting, try ${i + 1} of 3`); await new Promise(r => setTimeout(r, 1500)) }
     want = true; busy = false; show();
@@ -959,17 +961,18 @@ const find = async all => {
 };
 $('lvGo').onclick = () => find(false); $('lvAll').onclick = () => find(true);
 const setLight = async () => { try { await q(() => light.writeValue(new Uint8Array([+$('lvL').value]))) } catch (e) { note('light: ' + e.message); F.toast('The light did not respond. Try again.') } };
+$('lvWet').onclick = () => { force = true; note('owner says it is in the water'); show() };
 $('lvL').onchange = setLight; $('lvX').onclick = () => end(demo ? 'Practice stopped.' : 'Disconnected.');
 $('lvSave').onclick = async () => { if (demo) return F.toast('Practice casts are not saved.'); if (!place()) { $('lvP').focus(); return F.toast('Choose where you are first.') } if (!last) return; castOn(); cast.byHand = onScreen(cast); if (await keep()) F.toast('Cast saved.'); show() };
 $('lvCatch').onclick = async () => { if (cast && place()) await keep(); F.catchAt(place()) };
 $('lvP').addEventListener('change', () => { if (map) map.saved = false });
-$('lvT3').onclick = $('lvT2').onclick = async () => { const t = JSON.stringify({ log, good, bad, tempRaw, wet, hw, batt, last, raws }); try { await navigator.clipboard.writeText(t); F.toast('Test details copied.') } catch { $('lvO').hidden = false; $('lvO').value = t; $('lvO').select() } };
+$('lvT3').onclick = $('lvT2').onclick = async () => { const t = JSON.stringify({ log, good, bad, tempRaw, wet, force, wetSeen, wetReads, hw, batt, last, raws }); try { await navigator.clipboard.writeText(t); F.toast('Test details copied.') } catch { $('lvO').hidden = false; $('lvO').value = t; $('lvO').select() } };
 
 const boxed = window.top !== window || document.featurePolicy?.features().includes('bluetooth') && !document.featurePolicy.allowsFeature('bluetooth');
 if (boxed || !navigator.bluetooth) { $('lvGo').hidden = true; say(ios ? "Safari can't use Bluetooth. Open this page in Bluefy, a free browser from the App Store that can." : boxed ? 'This is a preview, so it can\'t connect. Download the file, find it in your Downloads folder, right-click it and choose Open With, Google Chrome.' : "This browser can't use Bluetooth. Open this page in Chrome or Edge.") } else say(HELP);
 // What the bowl test needs. While it runs nothing is saved, since a bowl is too shallow for real depths.
 window.FBBowl?.({ $, F, connect: () => find(false), setLight: v => { $('lvL').value = v; return setLight() }, setTesting: async on => { if (on) await castOff(); testing = on; track.clear(); last = null; show() },
-  state: () => ({ on: !demo && !!dev?.gatt.connected && !busy, busy, status: $('lvC').textContent, canConnect: !$('lvGo').hidden, wet, sensor, hw, batt, good, bad, tempRaw, c: C(), hasLight: !!light, log, raws }) });
+  state: () => ({ wetSeen, wetReads, on: !demo && !!dev?.gatt.connected && !busy, busy, status: $('lvC').textContent, canConnect: !$('lvGo').hidden, wet, sensor, hw, batt, good, bad, tempRaw, c: C(), hasLight: !!light, log, raws }) });
 addEventListener('hashchange', show); new ResizeObserver(show).observe(box); document.addEventListener('visibilitychange', () => { if (document.hidden) { if (cast && steady(cast)) keep() } else if (dev?.gatt.connected) navigator.wakeLock?.request('screen').catch(() => {}) });
 };
 </script>
