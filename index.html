@@ -102,6 +102,9 @@ body.lv #toast{bottom:auto;top:max(190px,calc(env(safe-area-inset-top,0px) + 180
 .bright{color-scheme:light;--bg:#fff;--ink:#000;--soft:#1c1c1c;--line:#000;--fill:#ffe9a0;--red:#a31200}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}.cal>*{padding:6px 0;min-height:58px;font-size:16px}.cal b{min-height:0}.cal svg{display:block;margin:2px auto 0}.cal button{background:var(--fill);border-radius:8px;font-weight:700;position:relative}.cal button::after{content:"";position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--btn)}.cal .now{outline:2px solid var(--ink);border-radius:8px}
 .trip{display:block;width:100%;padding:0;text-align:left;overflow:hidden;border-radius:14px;margin-bottom:14px}.trips{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 16px}.strip{display:block;width:100%;height:110px;background:#0d5259;border-radius:8px}.trip .strip{border-radius:0}.trip div{padding:10px 14px 12px}.trip b{font-size:19px}.trip small{display:block;color:var(--soft);font-size:15px;font-weight:400}
+#hrsBox{padding-block:6px 14px}#hrs{position:relative;touch-action:pan-y;cursor:pointer}#hrs svg{display:block;width:100%}#hrBs{height:60px}#hrTs{height:52px}#hrLs{height:18px;border-radius:4px}.hr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0;padding:12px 0 6px;position:relative;z-index:1;background:var(--bg)}.hr b{white-space:nowrap}.hr span{font-size:15px;color:var(--soft);text-align:right}#hrN{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink);pointer-events:none}#hrs #scrub{inset:0;top:0;height:100%;opacity:0;pointer-events:none}#hrs:has(#scrub:focus-visible){outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}.ax{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-top:4px}
+#pvB{background:var(--deep);padding-block:10px}.top{padding-top:4px}#pv{flex-wrap:nowrap;gap:6px}#pv button{flex:1;padding:8px 6px;background:#ffffff22;color:#fff}#pv [aria-pressed=true]{background:#fff;color:#0b2d30}#goA{margin-top:14px}#goA button{flex:1}#goO{background:#ffffff22;color:#fff}
+.trip{display:flex;align-items:stretch}.trip .strip{flex:none;width:104px;height:auto;min-height:88px}.trip div{flex:1;min-width:0;align-self:center}.mo{margin:6px 0 10px}.mo small{font-size:15px;font-weight:400;color:var(--soft);margin-left:6px}
 #lvE{position:absolute;inset:0;width:100%;height:100%}#lvV{background:#062f33e6;border-radius:11px;padding:4px;gap:4px;margin-top:8px;flex-wrap:nowrap}#lvFt #lvV button{min-height:44px;font-size:16px;background:none;color:#fff;padding:4px}#lvFt #lvV [aria-pressed=true]{background:#fff;color:#0b2d30}
 #lvFt label{display:block;color:#fff;background:#062f33e6;border-radius:8px;padding:8px 12px;margin:0 0 8px;font-size:16px}#lvFt input{width:100%;height:44px;accent-color:#ff8064}#lvS.dk #lvTop{color:#fff}#lvS.dk #lvP{background:#ffffff26;color:#fff}
 #goA{margin-top:14px}#lvMp,#lvWd{margin-bottom:8px}#lvFt #lvWet{background:#fff;color:#0b2d30}.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600}.chk input{width:22px;height:22px;accent-color:var(--btn);flex:none;min-height:0}#pFav{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}#pFav label{font-weight:400}
@@ -109,10 +112,12 @@ body.lv #toast{bottom:auto;top:max(190px,calc(env(safe-area-inset-top,0px) + 180
 <header><div class="in"><b>Fishing Buddy</b><button id="placeBtn" type="button">Set location</button></div></header>
 <main>
 <div id="v-today">
-  <div class="top"><div class="in"><h1 id="goH">Working out where to go</h1><p id="goP"></p><p id="best" style="font-weight:600"></p><p id="bestSub"></p></div></div>
-  <div id="scene"><svg id="svg" aria-hidden="true"></svg><input id="scrub" type="range" min="0" max="1440" step="5" aria-label="Time of day"></div>
+  <div id="pvB"><div class="in acts" id="pv" role="group" aria-label="Part of the plan"><button type="button" data-p="today" aria-pressed="true">Today</button><button type="button" data-p="throw" aria-pressed="false">What to throw</button><button type="button" data-p="cal" aria-pressed="false">Calendar</button></div></div>
+<div id="pvT">
+  <div class="top"><div class="in"><h1 id="goH">Working out where to go</h1><p id="goP"></p><p id="best" style="font-weight:600"></p><p id="bestSub"></p><div class="acts" id="goA"><button type="button" class="go" id="goB">Start a trip here</button><button type="button" id="goO">Other places</button></div></div></div>
+  <div id="scene" hidden><svg id="svg" aria-hidden="true"></svg></div>
+  <section class="in" id="hrsBox"><div id="hrs"><div class="hr"><b>Bite</b><span id="hrB"></span></div><svg id="hrBs" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"></svg><div class="hr" id="hrTl"><b>Tide at Edmonds</b><span id="hrT"></span></div><svg id="hrTs" viewBox="0 0 300 52" preserveAspectRatio="none" aria-hidden="true"></svg><div class="hr"><b>Light</b><span id="hrL"></span></div><svg id="hrLs" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"></svg><i id="hrN"></i><input id="scrub" type="range" min="0" max="1440" step="5" aria-label="Time of day"></div><div class="ax" aria-hidden="true"><span>Midnight</span><span>6 AM</span><span>Noon</span><span>6 PM</span><span>Midnight</span></div></section>
   <div class="read"><div class="in"><strong id="rt"></strong><span id="rd"></span><button id="nowBtn" type="button">Back to now</button></div></div>
-  <section class="in" style="padding-bottom:0"><div class="acts" id="goA"><button type="button" class="go" id="goB">Start a trip here</button><button type="button" id="goO">Other places</button></div></section>
   <section class="in"><div id="week" role="group" aria-label="Choose a day"></div></section>
   <section class="in" style="padding-top:0"><div id="condBox"><h2 id="condH">Today</h2><p class="warn" id="condW" hidden></p><dl class="facts" id="condF"></dl>
     <p class="err" id="condE" role="status"></p><div class="acts"><button type="button" id="wxB" hidden>Get today's weather</button></div><p class="note" id="condS" style="margin-top:10px"></p>
@@ -122,7 +127,8 @@ body.lv #toast{bottom:auto;top:max(190px,calc(env(safe-area-inset-top,0px) + 180
   <section class="in two" style="padding-top:0"><div><h2 id="winH">Bite windows</h2><ul class="rows" id="wins"></ul></div>
   <div><h2>Sun and moon</h2><dl class="facts" id="facts"></dl>
   <details><summary>How far to trust bite times</summary><p class="note">Sun and moon times are calculated on your phone for your location, usually to within about 10 minutes. The bite windows follow solunar theory: two hours around the moon passing overhead or underfoot, and one hour around moonrise and moonset. That theory dates from 1926 and is a hypothesis, not a proven forecast. Weather, tides and season don't change the ratings. Your own catch log is the better test.</p></details></div></section>
-<div id="v-advice">
+</div>
+<div id="v-advice" hidden>
   <section class="in two"><div><h2 style="margin-bottom:16px">What to throw</h2>
     <div class="f"><label for="aSp">Fish</label><select id="aSp"></select></div>
     <div class="f"><label for="aT">Water temperature (<span class="uT"></span>), if you know it</label><input id="aT" inputmode="decimal" autocomplete="off" aria-describedby="aTn"><p class="note" id="aTn" style="margin:4px 0 0"></p></div>
@@ -134,9 +140,11 @@ body.lv #toast{bottom:auto;top:max(190px,calc(env(safe-area-inset-top,0px) + 180
     <div class="acts" style="margin-bottom:12px"><button type="button" id="qW">Weather today</button><button type="button" id="qR">Rules for this fish</button></div>
     <form id="askF"><div class="f"><label for="askT">Your question</label><textarea id="askT" rows="2" placeholder="They're following but not biting. What should I change?"></textarea></div><button class="go">Ask</button></form>
     <p class="note" style="margin-top:10px" id="askN"></p><div id="ans" aria-live="polite"></div><ul id="src" class="rows"></ul></section>
-  <section class="in"><div class="head"><h2 id="calH">Moon calendar</h2><button type="button" id="calP">Earlier</button><button type="button" id="calN">Later</button></div><div class="cal" id="cal"></div><p class="note" id="calK" style="margin-top:8px">A red dot marks a day with a trip. Tap it to open the trip.</p></section>
-  <section class="in" style="padding-top:0"><button type="button" id="setB">Settings</button></section>
 </div>
+<div id="pvC" hidden>
+  <section class="in"><div class="head"><h2 id="calH">Moon calendar</h2><button type="button" id="calP">Earlier</button><button type="button" id="calN">Later</button></div><div class="cal" id="cal"></div><p class="note" id="calK" style="margin-top:8px">A red dot marks a day with a trip. Tap it to open the trip.</p></section>
+</div>
+  <section class="in"><button type="button" id="setB">Settings</button></section>
 </div>
 <div id="v-live" hidden><h1 class="sr">Fish</h1><div id="lvS"><svg id="lvG" role="img" aria-label="No sonar picture yet"></svg><canvas id="lvE" role="img" aria-label="Sonar picture" hidden></canvas>
 <div id="lvTop"><div><select id="lvP" aria-label="Where you are fishing"></select><span id="lvB"></span></div><div><strong id="lvD">--</strong><span id="lvT" hidden><b id="lvTv"></b><br>water</span></div></div>
@@ -1242,7 +1250,7 @@ const SKY = [[-18, '#0b2140'], [-8, '#27406b'], [-2, '#c96a62'], [3, '#f7ae6b'],
 const SEA = [[-18, '#0a3440'], [-6, '#15505a'], [2, '#3b8a88'], [15, '#1f9296']];
 const fishPath = 'M-20 0C-11-11 5-11 14-1L24-9 21 0 24 9 14 1C5 11-11 11-20 0Z';
 function base() {
-  const svg = $('svg'), w = svg.clientWidth, h = svg.clientHeight; if (!w) return;
+  hours(); const svg = $('svg'), w = svg.clientWidth, h = svg.clientHeight; if (!w) { tideBox(); return move() }
   const { a, b, p, W } = cur, hz = Math.round(h * .5), X = t => PAD + (t - a) / (b - a) * (w - 2 * PAD);
   const N = 48, at = i => a + (b - a) * i / N, grad = (id, r) => `<linearGradient id="${id}">${Array.from({ length: N + 1 }, (_, i) => `<stop offset="${i / N}" stop-color="${ramp(r, sunAlt(at(i), p))}"/>`).join('')}</linearGradient>`;
   const Y = alt => hz - alt / 90 * (hz - 34);
@@ -1258,12 +1266,32 @@ function base() {
   <path d="M0 ${hz}H${w}" stroke="#fff" opacity=".45"/>${hrs.map(q => { const t = zoned(cur.y, cur.m, cur.d, q, 0, p.tz), x = X(t); return `<text x="${q ? x : 8}" y="${h - 12}" fill="#fff" text-anchor="${q ? 'middle' : 'start'}">${q === 0 ? 'Midnight' : q === 12 ? 'Noon' : esc(fmt(t, { hour: 'numeric' }))}</text>` }).join('')}<g id="boat"></g>`;
   svg.dataset.hz = hz; const s = $('scrub'); s.style.top = hz - 22 + 'px'; s.max = Math.round((b - a) / 6e4); tideBox(); move();
 }
+// The day as three rows on one time line: bite strength by hour, the tide, and daylight.
+function hours() {
+  const { a, b, p, W } = cur, at = k => a + (b - a) * k, top = W.slice().sort((x, z) => z.n - x.n || x.a - z.a)[0];
+  $('scrub').max = Math.round((b - a) / 6e4);
+  $('hrBs').innerHTML = Array.from({ length: 24 }, (_, i) => { const s = Math.max(0, ...W.filter(w => w.b > at(i / 24) && w.a < at((i + 1) / 24)).map(w => w.n)), hh = s ? 12 + s * 12 : 5; return `<rect x="${i * 12.5 + 1.5}" y="${60 - hh}" width="9.5" height="${hh}" fill="${s > 2 ? 'var(--btn)' : s > 1 ? '#1f8a84' : s ? '#6fb3ad' : 'var(--line)'}"/>` }).join('');
+  $('hrB').textContent = top ? `${strength(top.n)} ${span(top)}` : 'No windows this day';
+  const tide = tideHere() && tideAt(a) && tideAt(b); $('hrTl').hidden = !tide; $('hrTs').style.display = tide ? '' : 'none';
+  if (tide) {
+    const P = Array.from({ length: 97 }, (_, i) => tideAt(at(i / 96)).v), lo = Math.min(...P), hi = Math.max(...P), line = P.map((v, i) => `${i ? 'L' : 'M'}${rnd(i * 3.125)} ${rnd(4 + (hi - v) / (hi - lo || 1) * 44)}`).join('');
+    $('hrTs').innerHTML = `<path d="${line}V52H0Z" fill="#15808a" opacity=".25"/><path d="${line}" fill="none" stroke="#15808a" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
+    const nx = offset === 0 && tideAt(Date.now()), L = tides.filter(x => x.t >= a && x.t < b); $('hrT').textContent = nx ? `${nx.up ? 'High' : 'Low'} at ${clock(nx.next.t)}, ${ft(nx.next.v)}` : L.slice(0, 2).map(x => `${x.hi ? 'High' : 'Low'} ${clock(x.t)}`).join(', ');
+  }
+  $('hrLs').innerHTML = Array.from({ length: 96 }, (_, i) => `<rect x="${i * 3.125}" width="3.3" height="18" fill="${{ night: '#12264a', low: '#f0a36b', day: '#9fd4e6' }[lightAt(at((i + .5) / 96), p)]}"/>`).join('');
+  const g = k => cur.sun.filter(e => e.k === k).map(e => clock(e.t))[0]; $('hrL').textContent = g('rise') && g('set') ? `Sun ${g('rise')} to ${g('set')}` : '';
+}
+{ const el = $('hrs'), set = e => { const r = el.getBoundingClientRect(); live = false; scrubT = cur.a + Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * (cur.b - cur.a); move() }; let down = false;
+  el.onpointerdown = e => { down = true; el.setPointerCapture?.(e.pointerId); set(e) }; el.onpointermove = e => { if (down) set(e) }; el.onpointerup = el.onpointercancel = () => { down = false } }
 function move() {
-  const { a, b, p } = cur, svg = $('svg'), w = svg.clientWidth, h = svg.clientHeight, hz = +svg.dataset.hz; if (!w || !hz) return;
+  const { a, b, p } = cur, svg = $('svg'), w = svg.clientWidth, h = svg.clientHeight, hz = +svg.dataset.hz;
   const t = Math.min(b - 6e4, Math.max(a, scrubT)), x = PAD + (t - a) / (b - a) * (w - 2 * PAD), sa = sunAlt(t, p), ma = moonAlt(t, p), Y = v => hz - v / 90 * (hz - 34);
+  $('hrN').style.left = (t - a) / (b - a) * 100 + '%';
+  if (w && hz) {
   $('sky').innerHTML = (sa > 0 ? `<circle cx="${x}" cy="${Y(sa)}" r="24" fill="#f8c94a" opacity=".3"/><circle cx="${x}" cy="${Y(sa)}" r="15" fill="#f8c94a"/>` : '') + (ma > 0 ? `<g transform="translate(${x} ${Y(ma)})">${moonSvg(SunCalc.getMoonIllumination(new Date(t)).phase, 12, p.lat)}</g>` : '');
   const f = x > w * .62 ? -1 : 1;
   $('boat').innerHTML = `<g transform="translate(${x} ${hz}) scale(${f} 1)"><path d="M0-14Q14-34 26-54" fill="none" stroke="#fff" stroke-width="1.300"/><path d="M26-54L62-24" stroke="#f3d9a4" stroke-width="2.500" stroke-linecap="round"/><path d="M62-24L73-28" stroke="#f0b58f" stroke-width="5" stroke-linecap="round"/><path d="M68-6V-24Q76-36 84-24V-6Z" fill="#c9341a"/><path d="M77-6V-31Q82-29 84-24V-6Z" fill="#8e210f"/><circle cx="76" cy="-38" r="7" fill="#f0b58f"/><path d="M64-40H86L82-43Q76-52 70-43Z" fill="#f3d9a4"/><path d="M42-9H116Q112 9 98 10H60Q46 8 42-9Z" fill="#7a3f22"/><path d="M42-9H116L115-4H44Z" fill="#b8683a"/><path d="M40 10H118" stroke="#fff" opacity=".55" stroke-width="2"/><path d="M0 14V${(h - hz) * .3}q0 7-5 5" fill="none" stroke="#fff" stroke-width="1.300" opacity=".85"/></g>`;
+  }
   $('scrub').value = Math.round((t - a) / 6e4);
   const win = windowAt(t, p), li = { night: 'Dark', low: 'Low light', day: 'Full daylight' }[lightAt(t, p)];
   $('rt').textContent = (live ? 'Now, ' : '') + clock(t); $('rd').textContent = `${li}. ${win ? `${strength(win.n)} window: ${win.why.toLowerCase()}.` : 'Between bite windows.'}${tideMark(t)}`;
@@ -1418,7 +1446,7 @@ function openF(n, w) {
   const li = lightAt(Date.now()), wt = water(w), fit = wt ? tempFit(f, wt.f) : ['', ''], out = outNow(n, w);
   const nowT = [out, `${LIGHT[li]} now.`, wt && `Water is ${wt.bob ? '' : 'about '}${deF(wt.f)}, ${wt.bob ? bobWhen(wt.bob) : wt.real ? 'from a recent report' : 'usual for the date'}.`, fit[0], bobNow(w)?.top != null ? noBed(fit[1]) : fit[1], bobTip(bobNow(w)), f.salt && !/^Mukilteo/.test(w.n) && tideNow() && tideNow() + '.', nextWin() + '.'].filter(Boolean).map(esc).join(' ');
   $('dFb').innerHTML = `<div class="plan" style="margin-top:14px"><b>Today</b><br>${nowT}${n === 'Market squid' && li === 'day' ? '' : `<br><b>Tie on now:</b> ${li === 'day' ? f.day : f.low}.`}</div><dl>${f.salt && w.no ? row('Rules here', w.no) : ''}${row('Habits', i.h)}${row('Tackle', i.t)}${row('Bait', `${i.b || f.wl || f.live}.${f.salt ? '' : ` Live fish are banned as bait in nearly all Washington fresh water. <a href="${WABAIT}">Bait rules</a>`}`)}${row('Lures', i.l + '.')}${/[sd]/.test(w.k) ? row(f.salt ? 'From the pier' : 'From the dock', f.pd) : ''}${w.k.includes('b') ? row('From the bank', f.ps) : ''}${row('Best time', i.w)}${row('Good to know', [i.x, n === 'Pink salmon' || n === 'Market squid' ? '' : f.tip].filter(Boolean).join(' '))}${f.salt && n !== 'Market squid' ? row('Hooks', 'Use barbless hooks. Washington requires them in Puget Sound. <a href="https://wdfw.wa.gov/fishing/regulations/halibut">Source</a>') : ''}</dl><p class="note" style="margin:16px 0 0">${[src && `Sources: ${src}`, i.k].filter(Boolean).join('<br>')}</p><p class="note">Check seasons and limits before you keep a fish.</p>`;
-  $('dFgo').onclick = () => { $('dF').close(); $('aSp').value = n; $(w.k === 'b' ? 'aPl-ps' : 'aPl-pd').checked = true; $('aLi-' + li).checked = true; est = w; fillT(); plan(); location.hash === '#advice' ? $('v-advice').scrollIntoView() : location.hash = 'advice' };
+  $('dFgo').onclick = () => { $('dF').close(); $('aSp').value = n; $(w.k === 'b' ? 'aPl-ps' : 'aPl-pd').checked = true; $('aLi-' + li).checked = true; est = w; fillT(); plan(); location.hash === '#advice' ? part('throw') : location.hash = 'advice' };
   $('dF').showModal(); $('dF').scrollTop = 0;
 }
 $('v-spots').addEventListener('click', e => { const b = e.target.closest('[data-fish]'); if (b) openF(b.dataset.fish, NEAR[b.dataset.at]) });
@@ -1812,7 +1840,7 @@ const far = mi => S.units === 'us' ? `${rnd(mi, mi < 10 ? 1 : 0)} ${rnd(mi) === 
 function goTo() {
   goW = NEAR.map(w => ({ ...w, mi: miles(S, w) })).filter(w => w.mi < 40 && !(w.shut && !lakeOpen())).sort((a, b) => a.mi - b.mi)[0] || null; $('goA').hidden = !goW;
   $('goH').textContent = goW ? `Go to ${goW.n}` : `Bite times for ${S.name}`;
-  $('goP').textContent = !goW ? '' : goW.mi < .3 ? `${goW.type}. The times below are for this place.` : `${goW.type}, about ${far(goW.mi)} from ${S.name}. It is the nearest place that is open.`;
+  $('goP').textContent = !goW ? '' : goW.mi < .3 ? `${goW.type}. The times below are for this place.` : `${goW.type}, about ${far(goW.mi)} away. The nearest open place.`;
 }
 $('goB').onclick = () => { if (!goW) return; ls.set('livePlace', goW.n); const p = $('lvP'); if ([...p.options].some(o => o.value === goW.n) && p.value !== goW.n) { p.value = goW.n; p.dispatchEvent(new Event('change')) } location.hash = 'fish' };
 $('goO').onclick = () => location.hash = 'places'; $('setB').onclick = () => $('placeBtn').click();
@@ -1841,14 +1869,15 @@ function tripList() {
 }
 // A bottom map is drawn with the far end of the cast on the right and you on the left.
 const mapSvg = (m, cls = 'strip') => { const mx = Math.max(...m.d, 1) * 1.15, n = m.d.length - 1 || 1; return `<svg class="${cls}" viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"><rect width="300" height="110" fill="#0d5259"/><path d="M300 110${m.d.map((d, i) => `L${rnd(300 - i / n * 300)} ${rnd(14 + d / mx * 90)}`).join('')}L0 110Z" fill="#6b5237"/><path d="M0 14H300" stroke="#bfe3df" stroke-width="2" stroke-dasharray="5 5"/></svg>` };
-const strip = t => t.maps[0]?.map?.d?.length > 1 ? mapSvg(t.maps[0].map) : `<svg class="strip" viewBox="0 0 300 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="110" fill="#0d5259"/><path d="M0 22q25-8 50 0t50 0 50 0 50 0 50 0 50 0V0H0Z" fill="#f3c9a0"/>${t.cats.slice(0, 5).map((c, i) => `<g transform="translate(${70 + i * 44} ${52 + i % 2 * 24}) scale(.55)"><path d="${fishPath}" fill="#ffb35c"/></g>`).join('')}<path d="M0 96q75-12 150 0t150-4V110H0Z" fill="#6b5237"/></svg>`;
+const strip = t => t.maps[0]?.map?.d?.length > 1 ? mapSvg(t.maps[0].map) : `<svg class="strip" viewBox="0 0 300 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="110" fill="#0d5259"/><path d="M0 22q25-8 50 0t50 0 50 0 50 0 50 0 50 0V0H0Z" fill="#f3c9a0"/>${t.cats.slice(0, 3).map((c, i, A) => `<g transform="translate(${138 + (i - (A.length - 1) / 2) * 38} ${50 + i % 2 * 22}) scale(.5)"><path d="${fishPath}" fill="#ffb35c"/></g>`).join('')}<path d="M0 96q75-12 150 0t150-4V110H0Z" fill="#6b5237"/></svg>`;
 const LURES = ['Worm', 'Dough bait', 'Salmon eggs', 'Corn', 'Shrimp', 'Sand shrimp', 'Herring', 'Clam neck', 'Spinner', 'Spoon', 'Jig', 'Squid jig', 'Soft plastic', 'Crankbait', 'Topwater', 'Fly', 'Bait under a bobber', 'Bait on bottom'];
 function tripCards() {
   const T = tripList(), n = (v, a, b) => v ? `${v} ${v === 1 ? a : b}` : '', used = {};
   for (const c of cats) if (c.bait?.trim()) { const k = c.bait.trim().toLowerCase(), u = used[k] ??= { name: c.bait.trim(), n: 0, sp: new Set() }; u.n++; u.sp.add(c.species) }
   const top = Object.values(used).sort((a, b) => b.n - a.n);
   $('lures').innerHTML = [...new Set([...top.map(u => u.name), ...LURES])].map(l => `<option value="${esc(l)}">`).join('');
-  $('tripBody').innerHTML = !T.length ? '' : `<div class="trips">${T.slice(0, moreT).map(t => `<button type="button" class="trip" data-k="${esc(t.key)}">${strip(t)}<div><b>${esc(t.meta?.title || t.place)}</b><small>${esc(fmt(t.at, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }, t.tz))}</small><small>${esc([n(t.cats.length, 'catch', 'catches'), n(t.casts.length, 'cast', 'casts'), n(t.maps.length, 'bottom map', 'bottom maps'), t.meta?.surf, t.meta?.how].filter(Boolean).join(', '))}</small></div></button>`).join('')}</div>${T.length > moreT ? '<button type="button" id="moreT" style="margin-bottom:20px">Show more trips</button>' : ''}`
+  const M = new Map(); for (const t of T.slice(0, moreT)) { const k = fmt(t.at, { month: 'long', year: 'numeric' }, t.tz); M.has(k) || M.set(k, []); M.get(k).push(t) }
+  $('tripBody').innerHTML = !T.length ? '' : `${[...M].map(([k, L]) => `<h3 class="mo">${esc(k)}<small>${[n(L.length, 'trip', 'trips'), n(L.reduce((s, t) => s + t.cats.length, 0), 'catch', 'catches')].filter(Boolean).join(', ')}</small></h3><div class="trips">${L.map(t => `<button type="button" class="trip" data-k="${esc(t.key)}">${strip(t)}<div><b>${esc(t.meta?.title || t.place)}</b><small>${esc(fmt(t.at, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }, t.tz))}</small><small>${esc([n(t.cats.length, 'catch', 'catches'), n(t.casts.length, 'cast', 'casts'), n(t.maps.length, 'bottom map', 'bottom maps'), t.meta?.surf, t.meta?.how].filter(Boolean).join(', '))}</small></div></button>`).join('')}</div>`).join('')}${T.length > moreT ? '<button type="button" id="moreT" style="margin-bottom:20px">Show more trips</button>' : ''}`
     + (top.length ? `<h2>What has worked for you</h2><ul class="rows" style="margin-bottom:24px">${top.slice(0, 6).map(u => `<li><div><b>${esc(u.name)}</b><small>${u.n} ${u.n === 1 ? 'catch' : 'catches'}: ${esc([...u.sp].join(', '))}</small><div class="bar"><i style="width:${u.n / top[0].n * 100}%"></i></div></div></li>`).join('')}</ul>` : '');
 }
 $('tripBody').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'moreT') { moreT += 12; return tripCards() } openT(b.dataset.k) };
@@ -1877,8 +1906,12 @@ $('tY').onclick = async () => {
 // The tabs are Plan, Fish, Trips and Places. Inside the code they keep their first names, and old links still work.
 const VIEWS = ['today', 'live', 'log', 'spots'], TAB = { today: 'plan', live: 'fish', log: 'trips', spots: 'places' }, OLD = { plan: 'today', fish: 'live', trips: 'log', places: 'spots', advice: 'today' };
 const route = () => { const h = location.hash.slice(1), v = OLD[h] || h; return VIEWS.includes(v) ? v : 'today' };
+// Plan shows one part at a time: today, what to throw, or the moon calendar.
+function part(p) { $('pvT').hidden = p !== 'today'; $('v-advice').hidden = p !== 'throw'; $('pvC').hidden = p !== 'cal'; for (const b of $('pv').children) b.setAttribute('aria-pressed', b.dataset.p === p) }
+$('pv').onclick = e => { const b = e.target.closest('button'); if (!b) return; part(b.dataset.p); if (b.dataset.p === 'today') today() };
+if (location.hash === '#advice') part('throw');
 function go() { const r = route(); for (const v of VIEWS) $('v-' + v).hidden = v !== r; for (const a of document.querySelectorAll('nav a')) a.hash === '#' + TAB[r] ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); if (r === 'today') { if (live) scrubT = Date.now(); today() } document.body.classList.toggle('lv', r === 'live') }
-addEventListener('hashchange', () => { go(); lists(); autoWx(); location.hash === '#advice' ? $('v-advice').scrollIntoView() : scrollTo(0, 0) });
+addEventListener('hashchange', () => { go(); lists(); autoWx(); if (location.hash === '#advice') part('throw'); scrollTo(0, 0) });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && route() !== 'live') { lists(); autoWx() } if (!document.hidden && route() === 'today') { if (live) scrubT = Date.now(); today() } });
 // Keep an open form through an update of the page.
 const FORMS = { dT: ['tN', 'tS', 'tH', 'tM'], dC: ['cSp', 'cL', 'cW', 'cB', 'cS', 'cD', 'cN'], dS: ['sN', 'sT', 'sA', 'sO', 'sM'], dB: ['bS', 'bW', 'bD', 'bT', 'bN', 'bG', 'bA', 'bZ', 'bM', 'bP'] };
