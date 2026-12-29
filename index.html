@@ -567,7 +567,7 @@ else window.SunCalc = SunCalc;
 <script>// iBobber Bluetooth decoder. Written from notes on the message format, no ReelSonar code.
 const IB = (() => {
   const u = s => `1791ff${s}-3853-11e3-aa6e-0800200c9a66`;
-  const ID = {main: u('90'), sonarOn: u('91'), temp: u('92'), echo: u('93'), wet: u('9c'), light: u('94'), batt: 'battery_service', battLevel: 'battery_level'};
+  const ID = {main: u('90'), sonarOn: u('91'), temp: u('92'), echo: u('93'), wet: u('9c'), light: u('94'), batt: '0000180f-0000-1000-8000-00805f9b34fb', battLevel: '00002a19-0000-1000-8000-00805f9b34fb'};
   const SAMPLES = 423, PER = 9, PACKETS = 47;
   // Lowest raw sensor value for 0°C, 1°C, 2°C and so on. Colder water reads higher.
   const STEPS = [1081,1044,1007,972,938,905,874,843,814,785,758,731,705,681,657,634,612,591,570,551,532,513,496,479,462,447,431,417,403,389,376,363,351,339,328,317,307,297];
@@ -809,8 +809,8 @@ function allData() {
 $('lvDt').addEventListener('toggle', allData);
 
 // Reads every value the iBobber lets a page read, once, when asked. It only reads, and it never opens the service that replaces the firmware.
-const MOTION = '1791ffa0-3853-11e3-aa6e-0800200c9a66', onOff = v => v.getUint8(0) ? 'On' : 'Off', words = v => new TextDecoder().decode(v).replace(/\0/g, '').trim();
-const PARTS = [['Sonar and lights', IB.ID.main], ['Motion sensor', MOTION], ['Battery', IB.ID.batt], ['About the device', 'device_information']];
+const MOTION = '1791ffa0-3853-11e3-aa6e-0800200c9a66', INFO = '0000180a-0000-1000-8000-00805f9b34fb', onOff = v => v.getUint8(0) ? 'On' : 'Off', words = v => new TextDecoder().decode(v).replace(/\0/g, '').trim();
+const PARTS = [['Sonar and lights', IB.ID.main], ['Motion sensor', MOTION], ['Battery', IB.ID.batt], ['About the device', INFO]];
 const KNOWN = { ff91: ['Sonar running', onOff], ff92: ['Temperature, raw', v => v.getUint16(0, true)], ff94: ['Light', v => ['Off', 'On', 'Flashing'][v.getUint8(0)]], ff9c: ['Water sensor', v => v.getUint8(0) ? 'In the water' : 'Out of the water'], ff9d: ['Buzzer', onOff], ff9e: ['Device address'], ff9f: ['Slower sonar mode', onOff], ffa1: ['Motion sensor running', onOff], ffa6: ['Motion threshold', v => v.getUint8(0)], ffa7: ['Pull detected', v => v.getUint8(0) ? 'Yes' : 'No'],
   '2a19': ['Battery, raw', v => v.getUint8(0)], '2a23': ['System ID'], '2a24': ['Model', words], '2a26': ['Firmware', words], '2a27': ['Hardware', words], '2a28': ['Software', words], '2a29': ['Maker', words] };
 let extra = [];
@@ -901,16 +901,18 @@ $('lvDemo').onclick = practice;
 let looping = false;
 async function link() {
   clearTimeout(timer); chain = Promise.resolve(); let t;
-  try { await Promise.race([open(), new Promise((_, no) => { t = setTimeout(() => no(new Error('No answer from the iBobber.')), 15000) })]) }
+  try { await Promise.race([open(), new Promise((_, no) => { t = setTimeout(() => no(new Error('No answer from the iBobber.')), ios ? 30000 : 15000) })]) }
   catch (e) { if (dev.gatt.connected) dev.gatt.disconnect(); throw e } finally { clearTimeout(t) }
 }
+const onEcho = e => onPing(e.target.value), onTemp = e => { const v = e.target.value; if (v.byteLength >= 2) { tempRaw = v.getUint16(0, true); show() } };
 async function open() {
   const g = await dev.gatt.connect(), s = await g.getPrimaryService(IB.ID.main), ch = i => s.getCharacteristic(i), soft = async (what, f) => { try { return await q(f) } catch (e) { note(`${what}: ${e.message}`); return null } };
   const echo = await ch(IB.ID.echo), temp = await ch(IB.ID.temp), sonar = await ch(IB.ID.sonarOn);
-  echo.oncharacteristicvaluechanged = e => onPing(e.target.value); temp.oncharacteristicvaluechanged = e => { const v = e.target.value; if (v.byteLength >= 2) { tempRaw = v.getUint16(0, true); show() } };
+  // Some browsers, Bluefy on iPhone among them, may only deliver values to listeners added this way. The same function is never added twice.
+  echo.addEventListener('characteristicvaluechanged', onEcho); temp.addEventListener('characteristicvaluechanged', onTemp);
   await q(() => echo.startNotifications()); await q(() => temp.startNotifications());
   const wc = await soft('water sensor', () => ch(IB.ID.wet)), bc = await soft('battery', async () => (await g.getPrimaryService(IB.ID.batt)).getCharacteristic(IB.ID.battLevel)); sensor = !!wc; light = await soft('light', () => ch(IB.ID.light));
-  const hv = await soft('hardware', async () => (await (await g.getPrimaryService('device_information')).getCharacteristic('hardware_revision_string')).readValue()); if (hv?.byteLength) hw = hv.getUint8(0) - 48;
+  const hv = await soft('hardware', async () => (await (await g.getPrimaryService(INFO)).getCharacteristic('00002a27-0000-1000-8000-00805f9b34fb')).readValue()); if (hv?.byteLength) hw = hv.getUint8(0) - 48;
   $('lvLb').hidden = !light; if (light && $('lvL').value !== '0') await setLight();
   await q(() => sonar.writeValue(new Uint8Array([1]))); note(`connected, hardware ${hw}`);
   const poll = async n => {
@@ -931,20 +933,29 @@ async function again() {
   await castOff(); end('Lost the iBobber. Move closer and connect again.');
 }
 function end(s) { want = busy = false; clearTimeout(timer); clearInterval(demo); demo = 0; map = null; hist = []; track.clear(); last = null; if (dev?.gatt.connected) dev.gatt.disconnect(); say(s); show() }
-const HELP = 'Close the iBobber app first, because the iBobber talks to one app at a time. Then put it in the water, or take it off a full charge.';
+const HELP = (ios ? 'Close the iBobber app and Fishing Buddy on your Mac first' : 'Close the iBobber app first') + ', because the iBobber talks to one app at a time. Then put it in the water, or take it off a full charge.';
+// An error can be anything, so the log keeps whatever it was.
+const why = e => e instanceof Error || e?.name || e?.message ? `${e.name || ''} ${e.message || ''}`.trim() || String(e) : `(${typeof e}) ${(() => { try { return JSON.stringify(e) } catch { return String(e) } })()}`;
 const find = async all => {
-  const t0 = now(), on = await navigator.bluetooth.getAvailability?.().catch(() => null); if (on === false) { $('lvT3').hidden = false; note('Bluetooth off or blocked'); return say('Chrome can\'t reach Bluetooth. Turn Bluetooth on, and allow Google Chrome in System Settings, Privacy & Security, Bluetooth.') }
-  clearInterval(demo); demo = 0; busy = true; $('lvOff').hidden = true; say('Looking for your iBobber.');
+  // On an iPhone the device list must open straight from the tap, so nothing is awaited before it there.
+  const t0 = now(), on = ios ? null : await navigator.bluetooth.getAvailability?.().catch(() => null); if (on === false) { $('lvT3').hidden = false; note('Bluetooth off or blocked'); return say('Chrome can\'t reach Bluetooth. Turn Bluetooth on, and allow Google Chrome in System Settings, Privacy & Security, Bluetooth.') }
+  clearInterval(demo); demo = 0; busy = true; $('lvOff').hidden = true; say(ios ? 'Looking for your iBobber. Pick iBobber or ReelSonar v1 from the list.' : 'Looking for your iBobber.'); let step = 'device list';
+  // Bluefy's list stayed empty with name filters, so on an iPhone it shows every device nearby.
+  all ||= ios;
   try {
     // Once connected, a Mac lists it by its inner name, "ReelSonar v1", instead of "iBobber".
-    const d = await navigator.bluetooth.requestDevice({ ...(all ? { acceptAllDevices: true } : { filters: [{ namePrefix: 'iBobber' }, { namePrefix: 'ReelSonar' }, { services: [IB.ID.main] }] }), optionalServices: [IB.ID.main, IB.ID.batt, 'device_information', MOTION] });
+    const d = await navigator.bluetooth.requestDevice({ ...(all ? { acceptAllDevices: true } : { filters: [{ namePrefix: 'iBobber' }, { namePrefix: 'ReelSonar' }, { services: [IB.ID.main] }] }), optionalServices: [IB.ID.main, IB.ID.batt, INFO, MOTION] });
     note(`picked ${/bobber|reelsonar/i.test(d.name || '') ? d.name : d.name ? 'another device' : 'a device with no name'}`);
-    if (d !== dev) { dev = d; d.addEventListener('gattserverdisconnected', lost) }
+    step = 'connecting'; if (d !== dev) { dev = d; d.addEventListener('gattserverdisconnected', lost) }
     say('Connecting'); track.clear(); tempRaw = wet = hw = batt = last = cast = map = null; hist = []; good = 0; msg = '';
     // The first try often drops, so try three times before giving up.
-    for (let i = 1; ; i++) try { await link(); break } catch (e) { note(`try ${i}: ${e.name} ${e.message}`); if (i === 3) throw e; if (dev.gatt.connected) dev.gatt.disconnect(); say(`Connecting, try ${i + 1} of 3`); await new Promise(r => setTimeout(r, 1500)) }
+    for (let i = 1; ; i++) try { await link(); break } catch (e) { note(`try ${i}: ${why(e)}`); if (i === 3) throw e; if (dev.gatt.connected) dev.gatt.disconnect(); say(`Connecting, try ${i + 1} of 3`); await new Promise(r => setTimeout(r, 1500)) }
     want = true; busy = false; show();
-  } catch (e) { note(`connect${all ? ' (all devices)' : ''} after ${Math.round((now() - t0) / 1000)} s: ${e.name} ${e.message}`); if (e.name === 'NotFoundError') { $('lvAll').hidden = false; if (!all && !dev) $('lvT3').hidden = true } $('lvT3').hidden = false; end(e.name === 'NotFoundError' ? 'No iBobber chosen. If it was not in the list, leave it in water and press Show all devices. It can also be called ReelSonar.' : `Could not connect. ${e.message}`) }
+  } catch (e) {
+    // A list that was closed or stayed empty does not always come back as Chrome's NotFoundError, so the step decides.
+    const none = step === 'device list'; note(`${step}${all ? ' (all devices)' : ''} after ${Math.round((now() - t0) / 1000)} s: ${why(e)}`); $('lvT3').hidden = false; if (none) $('lvAll').hidden = !!ios;
+    end(none ? ios ? 'No iBobber chosen. If it was not in the list, wet its two metal contacts or leave it in water, close the iBobber app and anything else that was connected to it, then try again.' : 'No iBobber chosen. If it was not in the list, leave it in water and press Show all devices. It can also be called ReelSonar.' : `Could not connect. ${e?.message || why(e)}${ios ? " Check that Bluefy is allowed to use Bluetooth in the iPhone's Settings, under Privacy & Security, Bluetooth." : ''}`);
+  }
 };
 $('lvGo').onclick = () => find(false); $('lvAll').onclick = () => find(true);
 const setLight = async () => { try { await q(() => light.writeValue(new Uint8Array([+$('lvL').value]))) } catch (e) { note('light: ' + e.message); F.toast('The light did not respond. Try again.') } };
