@@ -84,7 +84,7 @@ dialog h1{font-size:28px;margin-bottom:14px}
 .warn{background:var(--btn);color:#fff;border-radius:8px;padding:10px 14px;font-weight:600}
 #ans{white-space:pre-wrap;overflow-wrap:anywhere;max-width:70ch}#ans:empty{display:none}
 #toast{position:fixed;inset:auto 0 84px;margin:auto;width:fit-content;max-width:calc(100vw - 24px);background:#062f33;color:#fff;border-radius:10px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;z-index:9;border:1px solid #ffffff44}
-#toast button{background:#ffffff22}#toast{flex-wrap:wrap}#rcBox{margin:0 0 18px}#rcBox h2{margin-bottom:6px}#rcGo[aria-pressed=true]{background:var(--btn);color:#fff}#rcL .acts{flex:none}.todo{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:var(--btn);color:#fff;font-size:13px;font-weight:600;vertical-align:middle}
+#toast button{background:#ffffff22}#bkR{background:var(--btn);color:#fff;font-weight:600}#bkR .in{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-block:10px}#bkR span{flex:1 1 200px}#bkR .acts{margin:0;flex:none}#bkR button{background:#fff;color:#0b2d30}#bkRl{background:#ffffff33!important;color:#fff!important}body.lv #bkR{display:none}#toast{flex-wrap:wrap}#rcBox{margin:0 0 18px}#rcBox h2{margin-bottom:6px}#rcGo[aria-pressed=true]{background:var(--btn);color:#fff}#rcL .acts{flex:none}.todo{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:var(--btn);color:#fff;font-size:13px;font-weight:600;vertical-align:middle}
 details{margin-top:12px}details summary{cursor:pointer;font-weight:600;padding-block:10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 body.lv header{display:none}#v-live{--k:#0b2d30}
@@ -109,7 +109,7 @@ body.lv #toast{bottom:auto;top:max(190px,calc(env(safe-area-inset-top,0px) + 180
 #lvFt label{display:block;color:#fff;background:#062f33e6;border-radius:8px;padding:8px 12px;margin:0 0 8px;font-size:16px}#lvFt input{width:100%;height:44px;accent-color:#ff8064}#lvS.dk #lvTop{color:#fff}#lvS.dk #lvP{background:#ffffff26;color:#fff}
 #goA{margin-top:14px}#lvMp,#lvWd{margin-bottom:8px}#lvFt #lvWet{background:#fff;color:#0b2d30}.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600}.chk input{width:22px;height:22px;accent-color:var(--btn);flex:none;min-height:0}#pFav{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}#pFav label{font-weight:400}
 </style></head><body>
-<header><div class="in"><b>Fishing Buddy</b><button id="placeBtn" type="button">Set location</button></div></header>
+<header><div class="in"><b>Fishing Buddy</b><button id="placeBtn" type="button">Set location</button></div><div id="bkR" hidden><div class="in"><span id="bkRt"></span><div class="acts"><button type="button" id="bkRn">Back up now</button><button type="button" id="bkRl">Later</button></div></div></div></header>
 <main>
 <div id="v-today">
   <div id="pvB"><div class="in acts" id="pv" role="group" aria-label="Part of the plan"><button type="button" data-p="today" aria-pressed="true">Today</button><button type="button" data-p="throw" aria-pressed="false">What to throw</button><button type="button" data-p="cal" aria-pressed="false">Calendar</button></div></div>
@@ -159,7 +159,7 @@ body.lv #toast{bottom:auto;top:max(190px,calc(env(safe-area-inset-top,0px) + 180
 <div id="v-log" hidden>
   <section class="in"><div class="head"><h1>Trips</h1><button class="go" id="addC" type="button">Log a catch</button></div>
   <p class="note" id="stNote" role="status"></p><button id="mvLocal" type="button" hidden>Move catches from this browser to your log</button>
-  <div id="tripBody"></div><div id="logBody"></div></section><section class="in" id="bk" hidden><h2>Back up your trips</h2><p class="note" id="bkN"></p><div class="acts" style="justify-content:flex-start"><button type="button" id="bkS">Save a backup file</button><button type="button" id="bkO">Restore from a backup</button></div><input type="file" id="bkF" accept=".json,application/json" aria-label="Backup file" hidden><p id="bkE" role="status"></p></section>
+  <div id="tripBody"></div><div id="logBody"></div></section><section class="in" id="bk" hidden><h2>Back up your trips</h2><p class="note" id="bkN"></p><div class="acts" style="justify-content:flex-start"><button type="button" id="bkS">Save a backup file</button><button type="button" id="bkO">Restore from a backup</button></div><input type="file" id="bkF" accept=".json,application/json" aria-label="Backup file" hidden><p id="bkE" role="status"></p><p class="note" id="bkM">To bring catches from another copy of Fishing Buddy, save a backup file there and restore it here. Nothing is added twice. Photos stay where they were taken.</p><p class="note" id="offN"></p></section>
 
 </div>
 <div id="v-spots" hidden>
@@ -1040,19 +1040,35 @@ addEventListener('hashchange', show); new ResizeObserver(show).observe(box); doc
 </script>
 <script></script>
 <script>// Backup and restore for the copy that keeps its log in this browser. Uses the same hook in app.js as the Live tab.
-window.FBBackup = ({ $, ls, S, validTz, reload }) => {
+window.FBBackup = ({ $, ls, S, validTz, reload, isLocal, all, put, toast }) => {
+const DAY = 864e5, ios = /iP(hone|ad|od)/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
 const KINDS = { catches: ['catch', 'catches'], spots: ['spot', 'spots'], sonar: ['reading', 'readings'], trips: ['trip note', 'trip notes'] };
 const isText = v => typeof v === 'string', isNum = Number.isFinite, count = (n, k) => `${n} ${KINDS[k][n === 1 ? 0 : 1]}`;
 const say = t => $('bkE').textContent = t;
-function status() { const t = ls.get('backedUp', 0); $('bkN').textContent = `This copy keeps your trips only in this browser, so clearing the browser's data erases it. ${t ? `Last backup: ${new Date(t).toLocaleDateString(undefined, { dateStyle: 'long' })}.` : 'You have not made a backup yet.'}` }
+function status() { const t = ls.get('backedUp', 0); $('bkN').textContent = `${isLocal() ? "This copy keeps your trips only in this browser, so clearing the browser's data erases it." : 'This copy keeps your trips in your Claude account. A backup file lets you move them to another copy, such as the one on your phone.'} ${t ? `Last backup: ${new Date(t).toLocaleDateString(undefined, { dateStyle: 'long' })}.` : 'You have not made a backup yet.'}` }
 
-$('bkS').onclick = () => {
-  const data = Object.fromEntries(Object.keys(KINDS).map(k => [k, ls.get(k, [])])), total = Object.values(data).flat().length;
+// An iPhone has no downloads folder to count on, so the share sheet comes first there.
+async function give(file) {
+  if (ios && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); return 'shared' } catch (e) { if (e?.name === 'AbortError') return '' } }
+  const url = URL.createObjectURL(file), a = document.createElement('a'); a.href = url; a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 6e4); return 'saved';
+}
+async function backup() {
+  const src = all(), data = Object.fromEntries(Object.keys(KINDS).map(k => [k, src[k] || []])), total = Object.values(data).flat().length;
   if (!total) return say('There is nothing to back up yet.');
-  const url = URL.createObjectURL(new Blob([JSON.stringify({ app: 'fishing-buddy', version: 1, at: Date.now(), ...data })], { type: 'application/json' })), a = document.createElement('a');
-  const d = new Date(), z = n => String(n).padStart(2, '0'); a.href = url; a.download = `fishing-buddy-backup-${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 6e4);
-  ls.set('backedUp', Date.now()); status(); say(`Backup made with ${Object.keys(KINDS).map(k => count(data[k].length, k)).join(', ')}. Check that it is in your downloads.`);
-};
+  const d = new Date(), z = n => String(n).padStart(2, '0'), how = await give(new File([JSON.stringify({ app: 'fishing-buddy', version: 1, at: Date.now(), ...data })], `fishing-buddy-backup-${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}.json`, { type: 'application/json' }));
+  if (!how) return say('No backup was made.');
+  ls.set('backedUp', Date.now()); ls.set('unbk', 0); status(); remind(); say(`Backup made with ${Object.keys(KINDS).map(k => count(data[k].length, k)).join(', ')}. ${how === 'shared' ? 'Keep the file somewhere off this phone, such as Files or an email to yourself.' : 'Check that it is in your downloads.'}`);
+}
+$('bkS').onclick = backup;
+// A reminder across the top while this browser holds the only copy of something.
+function remind() {
+  const t = ls.get('backedUp', 0), n = ls.get('unbk', 0), src = all(), have = src.catches.length + src.sonar.length + src.trips.length, now = Date.now();
+  const due = isLocal() && have > 0 && now > ls.get('bkLater', 0) && (t ? n > 0 && (now - t > 7 * DAY || n >= 10) : true);
+  $('bkR').hidden = !due; if (due) $('bkRt').textContent = t ? `${n} ${n === 1 ? 'change' : 'changes'} since your last backup on ${new Date(t).toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}.` : 'Your catches and casts are kept only in this browser. Save a backup file so they cannot be lost.';
+}
+window.FBRemind = () => { status(); remind() };
+$('bkRn').onclick = async () => { await backup(); if (!$('bkR').hidden) return; toast?.($('bkE').textContent) };
+$('bkRl').onclick = () => { ls.set('bkLater', Date.now() + 3 * DAY); remind() };
 
 // Keeps only fields the app knows, in the form it expects, so a damaged file can't break the log.
 const FIELDS = {
@@ -1077,6 +1093,12 @@ $('bkF').onchange = async () => {
   if (j?.app !== 'fishing-buddy' || j.version !== 1) return say("That file isn't a Fishing Buddy backup. Nothing was changed.");
   // Adds what is missing and leaves everything already here alone.
   const before = {}, added = {}; let skipped = 0;
+  if (!isLocal()) {
+    try { const src = all(); for (const k of Object.keys(KINDS)) { const ids = new Set((src[k] || []).map(o => o.id)); added[k] = 0; for (const o of Array.isArray(j[k]) ? j[k] : []) { const c = clean(k, o); if (!c) skipped++; else if (!ids.has(c.id)) { ids.add(c.id); await put(k, c); added[k]++ } } } }
+    catch (e) { return say('Stopped part way. ' + (e?.message || 'Try again, and nothing will be added twice.')) }
+    const total = Object.values(added).reduce((a, b) => a + b);
+    return say((total ? `Restored ${Object.keys(KINDS).map(k => count(added[k], k)).join(', ')}.` : 'Everything in that backup is already here.') + (skipped ? ` ${skipped} damaged ${skipped === 1 ? 'entry was' : 'entries were'} left out.` : ''));
+  }
   try {
     for (const k of Object.keys(KINDS)) {
       const here = ls.get(k, []), ids = new Set(here.map(o => o.id)), fresh = []; before[k] = localStorage.getItem('fb.' + k);
@@ -1084,10 +1106,10 @@ $('bkF').onchange = async () => {
       added[k] = fresh.length; if (fresh.length) localStorage.setItem('fb.' + k, JSON.stringify([...here, ...fresh]));
     }
   } catch { for (const [k, v] of Object.entries(before)) v == null ? localStorage.removeItem('fb.' + k) : localStorage.setItem('fb.' + k, v); return say('This browser refused to store it. Nothing was changed.') }
-  reload(); const total = Object.values(added).reduce((a, b) => a + b);
+  reload(); remind(); const total = Object.values(added).reduce((a, b) => a + b);
   say((total ? `Restored ${Object.keys(KINDS).map(k => count(added[k], k)).join(', ')}.` : 'Everything in that backup is already here.') + (skipped ? ` ${skipped} damaged ${skipped === 1 ? 'entry was' : 'entries were'} left out.` : ''));
 };
-status();
+status(); remind();
 };
 </script>
 <script></script>
@@ -1376,12 +1398,14 @@ setInterval(() => { if (live && offset === 0) { scrubT = Date.now(); if (route()
 /* ---------- storage: the viewer's private database, or this browser when there is none ---------- */
 let mode = 'wait', cats = [], spots = [], bobs = [], trips = [], col, assets = null, setDoc = null;
 const setList = (k, L) => { if (k === 'catches') cats = L; else if (k === 'sonar') bobs = L; else if (k === 'trips') trips = L; else spots = L };
-const localStore = k => ({ save: async o => { const L = ls.get(k, []).filter(x => x.id !== o.id); L.push(o); try { localStorage.setItem('fb.' + k, JSON.stringify(L)) } catch { throw { message: 'This browser refused to store it.' } } setList(k, L); lists() }, del: async id => { const L = ls.get(k, []).filter(x => x.id !== id); ls.set(k, L); setList(k, L); lists() } });
+const localStore = k => ({ save: async o => { const L = ls.get(k, []).filter(x => x.id !== o.id); L.push(o); try { localStorage.setItem('fb.' + k, JSON.stringify(L)) } catch { throw { message: 'This browser refused to store it.' } } setList(k, L); changed(); lists() }, del: async id => { const L = ls.get(k, []).filter(x => x.id !== id); ls.set(k, L); setList(k, L); changed(); lists() } });
+// Changes since the last backup file, for the reminder. The first one also asks the browser not to clear this page's storage by itself.
+const changed = () => { if (!ls.get('unbk', 0)) navigator.storage?.persist?.().catch(() => {}); ls.set('unbk', ls.get('unbk', 0) + 1); window.FBRemind?.() };
 const dbStore = c => { const lim = p => Promise.race([p, new Promise((_, r) => setTimeout(() => r({ message: 'No answer yet. You may have lost signal. Keep this open and try again.' }), 15e3))]); return { save: ({ id, ...o }) => lim(c.doc(id).set(o)), del: id => lim(c.doc(id).delete()) } };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 let store = null;
 const slow = setTimeout(() => { if (mode === 'wait') { $('stNote').textContent = 'Still connecting to your log. Check your signal.' } }, 1e4);
-function useLocal() { mode = 'local'; clearTimeout(slow); store = { catches: localStore('catches'), spots: localStore('spots'), sonar: localStore('sonar'), trips: localStore('trips') }; cats = ls.get('catches', []); spots = ls.get('spots', []); bobs = ls.get('sonar', []); trips = ls.get('trips', []); $('bk').hidden = false; $('stNote').textContent = 'Saved in this browser only, because your account storage is not available here.'; $('cPbox').hidden = true; lists() }
+function useLocal() { mode = 'local'; clearTimeout(slow); store = { catches: localStore('catches'), spots: localStore('spots'), sonar: localStore('sonar'), trips: localStore('trips') }; cats = ls.get('catches', []); spots = ls.get('spots', []); bobs = ls.get('sonar', []); trips = ls.get('trips', []); $('bk').hidden = false; $('stNote').textContent = 'Saved in this browser only, because your account storage is not available here.'; $('cPbox').hidden = true; lists(); window.FBRemind?.() }
 async function connect() {
   const use = n => window.claude?.use ? Promise.resolve(window.claude.use(n)).catch(() => null) : null;
   use('sample')?.then(s => { if (s) { sample = s; $('askBox').hidden = false; if (!edB) $('bFb').hidden = false; askNote(); cond(); autoWx() } });
@@ -1389,7 +1413,7 @@ async function connect() {
   const [db, user] = await Promise.all([use('db'), use('user')]), me = db && user && await user.id();
   if (!me) return useLocal();
   const root = `data/users/${me}/lists/`; store = { catches: dbStore(db.collection(root + 'catches')), spots: dbStore(db.collection(root + 'spots')), sonar: dbStore(db.collection(root + 'sonar')), trips: dbStore(db.collection(root + 'trips')) };
-  const watch = (k, put) => db.collection(root + k).onSnapshot(s => { put(s.docs.map(d => ({ ...d.data(), id: d.id }))); if (!s.metadata.fromCache) { mode = 'db'; clearTimeout(slow); $('stNote').textContent = ''; $('mvLocal').hidden = !(ls.get('catches', []).length + ls.get('spots', []).length + ls.get('sonar', []).length + ls.get('trips', []).length) } lists() }, e => { clearTimeout(slow); mode = 'dead'; $('stNote').textContent = 'Lost the connection to your log. Reload the page to reconnect.'; lists() });
+  const watch = (k, put) => db.collection(root + k).onSnapshot(s => { put(s.docs.map(d => ({ ...d.data(), id: d.id }))); if (!s.metadata.fromCache) { mode = 'db'; $('bk').hidden = false; window.FBRemind?.(); clearTimeout(slow); $('stNote').textContent = ''; $('mvLocal').hidden = !(ls.get('catches', []).length + ls.get('spots', []).length + ls.get('sonar', []).length + ls.get('trips', []).length) } lists() }, e => { clearTimeout(slow); mode = 'dead'; $('stNote').textContent = 'Lost the connection to your log. Reload the page to reconnect.'; lists() });
   watch('catches', v => cats = v); watch('spots', v => spots = v); watch('sonar', v => { bobs = v; autoEst() });
   db.collection(root + 'trips').onSnapshot(s => { trips = s.docs.map(d => ({ ...d.data(), id: d.id })); lists() }, () => {});
   setDoc = db.doc(`data/users/${me}/settings`);
@@ -1997,7 +2021,11 @@ for (const add of [window.FBLive, window.FBBackup]) add?.({ $, esc, ls, NEAR, S:
   // A reading that saves itself must not replace a temperature the owner typed.
   save: async o => { await store.sonar.save(o); autoEst(!!est); if (est) { fillT(); plan() } }, drop: id => store.sonar.del(id), openB,
   catchAt, quickCatch, speed: () => S.speed || 2, setSpeed: v => saveSet({ ...S, speed: v }),
-  validTz: z => { try { return !!parts(0, z).year } catch { return false } }, reload: () => { useLocal(); plan() } });
+  validTz: z => { try { return !!parts(0, z).year } catch { return false } }, reload: () => { useLocal(); plan() }, isLocal: () => mode === 'local', all: () => ({ catches: cats, spots, sonar: bobs, trips }), put: (k, o) => store[k].save(o) });
+// The copy at its own web address keeps itself in the browser, so it can open with no signal.
+const swOk = canNet && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost');
+if (swOk) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { $('offN').textContent = 'This copy is kept on this device, so it can open without signal once you have opened it here.' }).catch(() => { $('offN').textContent = "This browser would not keep the app, so it needs signal to open." });
+else if (canNet && location.protocol === 'https:') $('offN').textContent = "This browser can't keep the app, so it needs signal to open. Open it before you leave home and keep the page open.";
 // One tap on Fish saves a catch with its time, place and conditions. The fish, size and bait are added later.
 const UNNAMED = 'Fish to name';
 async function quickCatch(n, bob) {
